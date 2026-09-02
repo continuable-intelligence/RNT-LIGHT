@@ -1,4 +1,5 @@
 # Lean build artifacts
+.lake
 .lake/
 build/
 *.olean
@@ -12,15 +13,32 @@ lakefile.olean
 .vscode/
 *.code-workspace
 
+# Local automation and assistant state
+.agents/
+.claude/
+.codex/
+
 # System
 .DS_Store
 *.swp
 *~
 
 # Python (if any)
+.venv
+.venv/
+.ruff_cache/
+.tools
+.tools/
 __pycache__/
 *.pyc
 
 # Temporary files
 *.tmp
 *.bak
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
