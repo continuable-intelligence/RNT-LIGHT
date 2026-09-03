@@ -10,7 +10,7 @@ jobs:
   release-gate:
     name: Green release gate
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
     permissions:
       contents: read
 
@@ -46,6 +46,13 @@ jobs:
         with:
           path: .lake/packages
           key: ${{ runner.os }}-lean-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}
+
+      - name: Fetch prebuilt Mathlib artifacts
+        run: |
+          set -uo pipefail
+          if ! lake exe cache get; then
+            echo "::warning::Mathlib artifact cache unavailable; falling back to a full source build"
+          fi
 
       - name: Run the complete green release gate
         run: .venv/bin/python scripts/reproduce.py --require-clean
