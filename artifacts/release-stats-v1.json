@@ -36,11 +36,11 @@
     "mathlib_revision": "48cebe313b2cc4203ff3f01ccaa171dc6197a528"
   },
   "release_artifact_sha256": {
-    ".github/workflows/lean.yml": "864b423f06e8dacb625d618eb6875efe0e5ba370697077cbbf503d756632947a",
+    ".github/workflows/lean.yml": "f1fe39334d40c5b194645969bed0c7209a6c31f5261fb59d690a8cbbb86cfcee",
     ".gitignore": "24ddeb9637f00d2714b860d52429ebba70b2ed23ffd4a1218dc7ddf56511a22f",
     "LICENSE": "795fa10848b7fe8f92d8b39c430dccede0ce1d3c2880f112c13097d8102fbc89",
     "README.md": "f29f342363d75585e2b152a3efd843961892f0fe37c0cc360a91578a2d2b548b",
-    "artifacts/provenance-manifest-v2.json": "bc63cce6afd694831296de8b2a72b311180ac8523cbea36df53517ef84fdc7c8",
+    "artifacts/provenance-manifest-v2.json": "152e52a063c36666cf5b7c1f50dfe8e61a6e06a7ff5ee67acca0e36b0d3c48b0",
     "artifacts/response-jet-observation-v1.json": "03fc62ce065264391daa897ff097c56f266cd0611cc6df0025a4b330109c5025",
     "artifacts/star-response-benchmark-v1.json": "0dca9f06933e0e54948e00d3bc6ebc94f69366eba3cb8dcc190200c562e8f5e4",
     "benchmarks/response_jet_reference.py": "a05af338bd5e7be921fb3798cfbdf5317641411880ba37ad3102dd5d25189d41",

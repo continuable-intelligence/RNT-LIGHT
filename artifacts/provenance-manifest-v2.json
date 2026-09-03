@@ -306,7 +306,7 @@
       "evidence": [
         {
           "path": ".github/workflows/lean.yml",
-          "sha256": "864b423f06e8dacb625d618eb6875efe0e5ba370697077cbbf503d756632947a"
+          "sha256": "f1fe39334d40c5b194645969bed0c7209a6c31f5261fb59d690a8cbbb86cfcee"
         },
         {
           "path": ".gitignore",
