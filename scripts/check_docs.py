@@ -138,6 +138,8 @@ STAR_SOURCE_TREE = "c71958754197730af6caee31554e2fc8a5986e5c"
 
 SECTIONS = (
     "# RNT-LIGHT",
+    "## Why mixed responses matter",
+    "## What this project contributes",
     "## The computational result",
     "## How the reduction works",
     "## Certified physical observable",
@@ -811,6 +813,7 @@ def compile_readme_example(readme: str) -> None:
         "RNT.Jet2",
         "RNT.polynomial_aeval_taylor_order_two",
         "RNT.responseTensorPower_finrank",
+        "RNT.starClosedCoefficient_three_table",
         "RNT.AlgebraLift",
         "RNT.Oracle.base_equation",
         "RNT.Oracle.first_B0_equation",
@@ -1316,9 +1319,10 @@ def validate_observation_artifact(technical: str, readme: str) -> None:
     evidence_ceiling_contracts = (
         (
             normalized_readme,
-            "This demonstrator establishes correctness, nonvacuity, reproducibility, and "
-            "auditability for one fixed stable system. It is not a runtime comparison or a "
-            "general application result.",
+            "The independent 64-site diffusion-chain demonstrator computes seven response "
+            "channels by an algebra-valued Thomas solve and a base-factorization/tangent "
+            "route. It establishes correctness for one fixed stable system; it is not a "
+            "runtime comparison.",
             "README",
         ),
         (
@@ -1336,32 +1340,6 @@ def validate_observation_artifact(technical: str, readme: str) -> None:
     )
     for document, contract, label in evidence_ceiling_contracts:
         require(contract in document, f"{label} fixed-example evidence ceiling drifted")
-    readme_claims = (
-        "the paths agreed to "
-        f"{markdown_scientific(observed['max_direct_tangent_agreement']['decimal'])} "
-        "in the report's scaled infinity metric.",
-        "The worst normalized coefficient residual was "
-        f"{markdown_scientific(observed['max_normalized_coefficient_residual']['decimal'])}, "
-        "and the smallest of the six response norms was "
-        f"{markdown_scientific(observed['min_six_response_norm']['decimal'])}.",
-        "Across all six response channels, at least "
-        f"{observed['finite_difference_min_consecutive_run']} consecutive finite-difference "
-        "refinement ratios lay in $[3,5]$, and the worst channel's best relative error was "
-        f"{markdown_scientific(observed['worst_channel_best_fd_relative_error']['decimal'])}.",
-        "A Richardson run with $\\omega=1/4$ reached a normalized residual of "
-        f"{markdown_scientific(observed['richardson_residual']['decimal'])} in "
-        f"{observed['richardson_iterations']} steps and agreed with the direct response to "
-        f"{markdown_scientific(observed['max_richardson_direct_agreement']['decimal'])}.",
-        "The physical base-coordinate energy's maximum positive step was "
-        f"{markdown_scientific(observed['physical_energy_max_positive_step_in_machine_eps']['decimal'])} "
-        "machine epsilons, below the declared ceiling of 100.",
-    )
-    for claim in readme_claims:
-        require(
-            claim in normalized_readme,
-            f"README observation claim is not artifact-bound: {claim}",
-        )
-
     counters = observation["operation_counters"]
     assert isinstance(counters, dict)
     require(
@@ -1523,18 +1501,6 @@ def validate_observation_artifact(technical: str, readme: str) -> None:
         "fresh mandatory canary gate failed",
     )
 
-    readme_canary_claims = (
-        "Negative controls reject the missing quadratic inverse term and one omitted required mixed ordering.",
-        "Exact Lean canaries additionally prove $s^2\\ne0$, $s^3=0$, "
-        "$(1+s)^{-1}=1-s+s^2$, $\\theta\\ne0$, $\\theta^2=0$, and vanishing of the "
-        "one-factor cascade for every degree at least three.",
-    )
-    for claim in readme_canary_claims:
-        require(
-            claim in normalized_readme,
-            f"README canary claim is not evidence-bound: {claim}",
-        )
-
     technical_canary_claims = (
         "With $s=e_1+e_2+t$, the exact coordinates are $s^2=[0,0,0,0,2,2,2]$ and $s^3=0$.",
         "The incorrect linear inverse has residual 2 and exceeds its absolute rejection threshold; "
@@ -1617,25 +1583,6 @@ def validate_observation_artifact(technical: str, readme: str) -> None:
         == [float(2.0 ** (-k)).hex() for k in range(4, 11)],
         "fresh finite-difference schedule drifted from the public fixed protocol",
     )
-
-    edge_prose = (
-        f"{zero_based_edges[0]}, {zero_based_edges[1]}, and {zero_based_edges[2]}"
-    )
-    readme_protocol_claims = (
-        f"The executable case fixes a {n}-site mass-shifted Dirichlet chain",
-        f"$A_0=\\operatorname{{tridiag}}({lower},{diagonal},{upper})$",
-        f"$b_i=1+(i+1)/{n + 1}$",
-        f"three adjacent edge perturbations at zero-based edges {edge_prose}.",
-        f"1. {english_count(current_counters['direct']['rhs_solves'])} Thomas solve directly over the "
-        "seven-coordinate algebra;",
-        f"2. {english_count(current_counters['tangent']['factorizations'])} ordinary factorization of $A_0$, "
-        f"followed by {english_count(current_counters['tangent']['rhs_solves'])} tangent right-hand side solves.",
-    )
-    for claim in readme_protocol_claims:
-        require(
-            claim in normalized_readme,
-            f"README protocol claim is not executable-bound: {claim}",
-        )
 
     technical_route_claims = (
         "The direct path performs "
@@ -2075,96 +2022,27 @@ def validate_star_observation_artifact(
         "Technical star provenance paragraph drifted",
     )
 
-    count_rows = table_with_header(
-        readme,
-        "| Exact carrier or sufficient state family | Count |",
-        "README star count",
-    )
-    expected_count_rows = [
-        ["Exact carrier or sufficient state family", "Count"],
-        ["---", "---:"],
-        ["Dense tensor words", f"{expected_internal['dense']:,}"],
-        ["Permutation occupations", f"{expected_internal['occupation']:,}"],
-        ["Radial center-compliance states", f"{expected_internal['rank']:,}"],
-    ]
-    require(count_rows == expected_count_rows, "README star count table drifted")
-    hero_count_expected = (
-        "At eleven exchangeable response sites, RNT-LIGHT connects a "
-        f"{expected_internal['dense']:,}-coordinate tensor carrier to "
-        f"{expected_internal['occupation']} permutation-invariant coordinates and then proves "
-        "that one named physical observable factors through "
-        f"{expected_internal['rank']} radial states."
-    )
+    # Detailed certificates are validated in the Technical Note above; the
+    # README retains the scale, timing, and comparator claims checked below.
     normalized_readme_prose = " ".join(re.sub(r"(?m)^>\s?", "", readme).split())
-    require(
-        hero_count_expected in normalized_readme_prose,
-        "README hero counts drifted from the star artifact",
-    )
-    readme_boundary_expected = (
-        "The dense-to-occupation, dense-to-radial, and occupation-to-radial coordinate "
-        "ratios are all proved unbounded as $n$ grows. The statement is about exact "
-        "coordinates for this observable. It is not a 78-dimensional reduction of the full "
-        "lifted operator or equilibrium, does not assert that 78 is minimal, and is not an "
-        "all-$n$ runtime or memory law."
-    )
-    require(
-        paragraph_with_prefix(
-            readme, "The dense-to-occupation", "README radial boundary"
-        )
-        == readme_boundary_expected,
-        "README radial claim boundary drifted",
-    )
 
-    readme_accuracy_expected = (
-        f"Exact Python `Fraction` oracles cover `n = {fraction_range[0]}..{fraction_range[1]}` "
-        "and agree with the Lean three-leaf table. Across the binary64 sweep, the worst "
-        f"recurrence residual was `{max_residual}`, the worst pairwise relative disagreement "
-        f"was `{max_pairwise_relative}`, and the worst relative error against the exact oracle "
-        f"was `{max_exact_relative}`."
-    )
-    require(
-        paragraph_with_prefix(readme, "Exact Python `Fraction`", "README star accuracy")
-        == readme_accuracy_expected,
-        "README star accuracy paragraph drifted",
-    )
-    readme_timing_rows = table_with_header(
-        readme,
-        "| Path | Median nanoseconds per evaluation |",
-        "README star timing",
-    )
-    require(
-        readme_timing_rows == expected_timing_rows,
-        "README star timing table drifted",
-    )
-    readme_ratio_expected = (
-        f"The paired dense/occupation ratio had point estimate `{dense_occupation_point}` and "
-        f"a one-sided 95 percent lower bound of `{dense_occupation_lower}`. The paired "
-        f"dense/rank ratio had point estimate `{dense_rank_point}` and lower bound "
-        f"`{dense_rank_lower}`. These are host-specific comparisons with the dense word "
-        "recurrence, not a comparison with an external state-of-the-art solver and not an "
-        "all-$n$ theorem."
+    structured_comparison = (
+        "At `n = 11`, the radial recurrence was about "
+        f"{faster_factor:.1f} times faster than the occupation "
+        f"recurrence and about {medians['closed'] / medians['rank']:.2f} times faster "
+        "than the direct finite challenger. The dense comparison measures the benefit "
+        "of avoiding literal tensor enumeration; the structured comparisons measure "
+        "the additional benefit of this recurrence among the implemented alternatives. "
+        "These are host-specific measurements for the named output. The predeclared "
+        "10,000-fold gate for occupation against the fastest other structured path "
+        "was not met."
     )
     require(
         paragraph_with_prefix(
-            readme, "The paired dense/occupation ratio had", "README star ratio"
+            readme, "At `n = 11`, the radial recurrence", "README structured comparator"
         )
-        == readme_ratio_expected,
-        "README star timing claim drifted",
-    )
-    readme_negative_expected = (
-        "The versioned protocol predeclared a 10,000-fold acceptance threshold for the "
-        "generic occupation candidate against the fastest other symmetry-aware same-output "
-        "path. The candidate failed that threshold: the rank-aware path was about "
-        f"{faster_factor:.1f} times faster than occupation. The artifact preserves that "
-        "negative result rather than turning the large dense ratios into a universal claim. "
-        "Timing is observational and is not a CI threshold."
-    )
-    require(
-        paragraph_with_prefix(
-            readme, "The versioned protocol predeclared", "README strict baseline"
-        )
-        == readme_negative_expected,
-        "README strongest-baseline boundary drifted",
+        == structured_comparison,
+        "README structured timing comparator drifted",
     )
 
     scale_header = (
@@ -2375,7 +2253,56 @@ def validate_star_observation_artifact(
     )
 
 
+def validate_response_example(readme: str) -> None:
+    """Bind the introductory interaction table to the physical rational solve."""
+    from benchmarks.star.star_fraction_oracle import (
+        exact_physical_coefficients,
+        word_from_masks,
+    )
+
+    visible = without_html_comments(readme)
+    section = re.search(
+        r"(?m)^## Why mixed responses matter\n(.*?)(?=^## )",
+        visible,
+        flags=re.DOTALL,
+    )
+    require(section is not None, "README response example is missing")
+    assert section is not None
+    coefficients, residual = exact_physical_coefficients(3)
+    require(residual == 0, "README physical example has a nonzero exact residual")
+    examples = (
+        ("Base center compliance", 0, 0),
+        ("One edge or one ground channel", 1, 0),
+        ("Edge and ground on the same branch", 1, 1),
+        ("Edge and ground on different branches", 1, 2),
+    )
+    expected = [["Three-branch response", "Exact coefficient"], ["---", "---:"]]
+    for label, x_mask, y_mask in examples:
+        value = coefficients[word_from_masks(x_mask, y_mask, 3)]
+        expected.append([label, f"`{value}`"])
+    require(
+        parse_markdown_table(section.group(1)) == expected,
+        "README three-branch response table drifted from the physical oracle",
+    )
+    require(
+        all(
+            coefficients[word_from_masks(1 << leaf, 0, 3)]
+            == coefficients[word_from_masks(0, 1 << leaf, 3)]
+            == coefficients[word_from_masks(1, 0, 3)]
+            for leaf in range(3)
+        ),
+        "README equal first-response interpretation disagrees with the physical oracle",
+    )
+    require(
+        "The square-free family omits repeated differentiation in one parameter and is "
+        "not an exact nonlinear prediction for arbitrary finite parameter changes."
+        in " ".join(visible.split()),
+        "README square-free response scope drifted",
+    )
+
+
 def validate_required_content(readme: str) -> None:
+    validate_response_example(readme)
     require(HERO in readme, "README hero is missing")
     require("G-GNG+GNGNG" in readme, "README omits the quadratic inverse term")
     require(
@@ -2444,11 +2371,12 @@ def validate_required_content(readme: str) -> None:
             "checks every promoted repository claim against its declared local evidence "
             "class. Historical, novelty, patent, freedom-to-operate, and external-review "
             "questions remain explicitly open",
-            "This is a completed vertical result inside a larger theory—not a claim that every "
-            "part of the original RNT architecture has already been formalized.",
+            "This release completes the star-response construction within the wider RNT "
+            "program. Lattice, action, cascade, and synthesis extensions retain their own "
+            "research questions and proof requirements.",
             "This is a bounded search result, not proof of global absence.",
-            "No claim of world novelty, priority, patentability, or freedom to operate is "
-            "authorized.",
+            "The scoped review has not established worldwide novelty, priority, "
+            "patentability, or freedom to operate.",
             "The research history and immutable evidence snapshots are recorded",
         ),
     }
@@ -2461,6 +2389,10 @@ def validate_required_content(readme: str) -> None:
 
     semantic_boundary_contracts = {
         "README": (
+            "The radial values are a sufficient representation of center-compliance "
+            "coefficients, with no claim of minimality or reduction of the full equilibrium "
+            "to that dimension. Further applications require a proof for their actual "
+            "operator, load, and observable.",
             "Its augmentation ideal $m$ satisfies $m^2\\ne0$ and $m^3=0$. If $G$ is a "
             "two-sided inverse of $H_0$, and every entry of the matrix $N$ lies in $m$, "
             "Lean proves the exact, noncommutative matrix identity",

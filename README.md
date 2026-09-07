@@ -5,6 +5,86 @@
 
 **Research program and project direction:** Andrei Sorokin.
 
+**Exact mixed responses through proved computational reduction.**
+
+RNT-LIGHT computes how changes in different parts of a system interact in a
+chosen observable. For an exchangeable star network, it proves that a complete
+family of mixed response coefficients can be reconstructed from a compact set
+of sufficient values, then implements the corresponding recurrence in C++.
+
+The response family is square-free: each declared parameter direction appears
+at most once in a coefficient. Tensor composition retains joint effects across
+many branches, with total degree up to `2n` for `n` branches.
+
+After the one-time setup under [Reproduction](#reproduction), the complete
+repository gate is one command:
+
+```bash
+.venv/bin/python scripts/reproduce.py
+```
+
+## Why mixed responses matter
+
+Consider a spring network with a center and `n` interchangeable branches. Each
+branch has an edge stiffness and a leaf-to-ground stiffness, both initially
+one; the center also has unit grounding. Apply a unit load at the center. Its
+displacement is the **center compliance**.
+
+The base solution gives one displacement. Mixed responses reveal how changing
+several components together changes that displacement. For three branches:
+
+| Three-branch response | Exact coefficient |
+|---|---:|
+| Base center compliance | `2/5` |
+| One edge or one ground channel | `-1/25` |
+| Edge and ground on the same branch | `-4/125` |
+| Edge and ground on different branches | `1/125` |
+
+The separate first effects are equal. Their mixed corrections have opposite
+signs: two small positive changes reinforce the decrease on one branch and
+partially offset it across different branches, relative to their separate
+effects. Knowing the separate sensitivities alone misses that distinction.
+This is the information a response calculation can supply to tolerance analysis
+and the study of interacting design changes.
+
+The [exact three-branch table](RNT/V2/Physics/StarOccupationRecurrence.lean)
+is proved in Lean. Its ordinary sensitivity interpretation follows from
+eliminating the leaves:
+
+$$
+J(k,g)=\left(1+\sum_i\frac{k_i g_i}{k_i+g_i}\right)^{-1}.
+$$
+
+At `k_i = g_i = 1`, the selected first and mixed partial derivatives give the
+table above. The Lean bridge establishes the formal coefficient identity.
+The square-free family omits repeated differentiation in one parameter and is
+not an exact nonlinear prediction for arbitrary finite parameter changes.
+
+## What this project contributes
+
+For every finite branch count, RNT-LIGHT proves that **each square-free
+coefficient of this center compliance depends on just two counts**:
+
+- `active`: how many branches participate;
+- `mixed`: how many participating branches carry both perturbations.
+
+The project defines a finite recurrence on these counts, proves its closure,
+and proves that it reconstructs every coefficient of the physical formal
+equilibrium's center observable. The result connects the declared network
+equations to a sufficient representation and an explicit calculation.
+
+The main formal results are
+[coefficientwise equality with the physical compliance](RNT/V2/Physics/StarRadialBridge.lean)
+and [finite recurrence closure and reconstruction](RNT/V2/Physics/StarRadialQuotient.lean).
+A separately written C++ implementation evaluates the recurrence and is checked
+against independent exact rational routes.
+
+This establishes an exact reduction for the named observable. The next research
+step is to identify further operator and observable families with comparable
+closure, using the reusable algebra and reduction contracts in the library.
+
+## The computational result
+
 > **Prove the symmetry. Remove the redundant computation.**
 >
 > For a precisely defined response problem with 17 exchangeable sites, the
@@ -15,36 +95,8 @@
 >
 > That is an exact coordinate ratio above **100,000,000:1**.
 
-RNT-LIGHT is a machine-checked finite response calculus for structured
-parameterized systems. It combines nilpotent response algebra, tensor
-composition, symmetry, and operator-specific reduction to answer a question
-that comes before hardware optimization:
-
-> Which response coordinates are mathematically distinct for the observable we
-> actually need?
-
-Hardware can execute a prescribed calculation faster. RNT changes the
-calculation it receives. For the certified star observable, exact quotient and
-closure theorems replace exponentially many tensor words by a polynomial-size
-recurrence before numerical execution begins.
-
-The executable consequence is visible in the recorded Apple M5 Max experiment.
-At `n = 11`, the repository's 78-value rank-aware recurrence materialized the
-same 364-coefficient output as its 4,194,304-word dense recurrence. Across
-paired runs, the measured ratio between those two named implementations was
-**245,844.61×**; the one-sided 95% lower bound was **245,391.44×**.
-
-After the one-time setup under [Reproduction](#reproduction), the complete
-repository gate is one command:
-
-```bash
-.venv/bin/python scripts/reproduce.py
-```
-
-## The computational result
-
-For the certified center-compliance observable, Lean proves the all-degree
-dimension law
+For the certified center-compliance observable, Lean proves the dimension
+formulas for every finite $n$
 
 $$
 \boxed{
@@ -59,7 +111,7 @@ $$
 The three quantities have different meanings:
 
 - $4^n$ is the direct tensor carrier;
-- $\binom{n+3}{3}$ is the complete permutation-invariant coefficient output;
+- $\binom{n+3}{3}$ is the dimension of the permutation-invariant carrier;
 - $\binom{n+2}{2}$ is the sufficient radial coefficient family from which that
   output is reconstructed.
 
@@ -71,43 +123,49 @@ The three quantities have different meanings:
 | 20 | 1,099,511,627,776 | 8 TiB | 1,771 | 231 | >4,759,790,596× |
 | 32 | 18,446,744,073,709,551,616 | 128 EiB | 6,545 | 561 | >32,881,896,744,580,305× |
 
-These are exact integer consequences of the proved dimension formulas, not a
-fit to timing data. Lean also proves that the direct-to-occupation,
+These are exact integer consequences of the proved dimension formulas. Lean
+also proves that the direct-to-occupation,
 direct-to-radial, and occupation-to-radial coordinate ratios have no finite
 ceiling as $n$ grows.
 
 At `n = 32`, merely assigning one binary64 number to every direct coordinate
 would require 128 EiB. The mathematically exact radial representation of this
 center-compliance coefficient function has 561 sufficient values and
-reconstructs all 6,545 invariant coefficients. Beyond a certain scale, RNT is
-therefore not making exhaustive enumeration a little faster; it is proving that
-the exhaustive representation is unnecessary for the named observable.
+reconstructs all 6,545 invariant coefficients. The theorem makes this
+coefficient family accessible without storing its
+exponentially many repeated entries. The counts describe representations;
+recorded execution measurements cover `n = 4..11`.
 
 ## How the reduction works
 
-RNT treats proved symmetry as a computational reduction rule.
-
-Each response site carries four local coordinates,
+Each branch carries the four-coordinate hyper-dual cell
 
 $$
 B_4=\operatorname{span}
-\{1,\varepsilon_1,\varepsilon_2,
-\varepsilon_1\varepsilon_2\}.
+\{1,\varepsilon_1,\varepsilon_2,\varepsilon_1\varepsilon_2\}
+\subset A_7.
 $$
 
-Tensor composition preserves every local response pattern and produces $4^n$
-words. The symmetric group $S_n$ permutes sites. Once the operator is proved
+The generators mark edge and ground changes; their product records their joint
+effect. Tensoring `n` cells gives `4^n` words. Once the operator is proved
 equivariant, the load and observable invariant, and the equilibrium unique,
-words in the same orbit carry the same coefficient, so they can be indexed by
-four occupation counts. Their number is $\binom{n+3}{3}$.
+words in the same orbit carry the same coefficient. Four occupation counts
+index the permutation orbits. Each output is the common coefficient of a word.
 
-The star observable has a stronger operator-specific closure theorem: its
-coefficient recurrence depends only on two statistics, `active` and `mixed`.
-That gives $\binom{n+2}{2}$ sufficient radial values. Lean proves the commuting
-path from the physical equilibrium to dense coefficients, from dense
-coefficients to occupations, and from occupations to the radial recurrence.
-No sampling, fitting, truncation, or learned approximation appears in this
-reduction.
+Eliminating the leaves exposes a further symmetry of center compliance:
+
+$$
+S=\frac{n+2}{2}+\frac14\sum_i(x_i+y_i+x_i y_i),
+\qquad \widehat J_n=S^{-1}.
+$$
+
+Swapping `x_i` and `y_i` on any individual branch preserves this Schur expression.
+Together with branch permutations, this gives the two counts `active` and
+`mixed`. Their valid pairs satisfy `0 ≤ mixed ≤ active ≤ n` and number
+$\binom{n+2}{2}$. The proof preserves the full square-free coefficient family
+exactly. This additional symmetry belongs to the center observable; the
+[operator canaries](RNT/V2/Physics/StarRadialCanaries.lean) distinguish it from
+symmetries of the full equilibrium.
 
 ## Certified physical observable
 
@@ -136,23 +194,19 @@ $$
 \widehat J_n=e_0^\top\widehat H_n^{-1}e_0.
 $$
 
-Lean proves:
-
-- positive definiteness and invertibility of $H_0(n)$;
-- an exact closed base solve;
-- permutation equivariance of the lifted response problem;
-- existence and uniqueness of its equilibrium;
-- coefficientwise equality of the dense and occupation evaluations;
-- closure of center compliance on `(active,mixed)`;
-- exact reconstruction of every invariant output coefficient from the radial
-  values;
-- the dimension formulas above for every finite $n$.
-
-The result is therefore more than a combinatorial count. The physical
-equilibrium, the literal response tensor, and the reduced evaluator are joined
-by exact equality theorems in Lean.
+The base operator is positive definite. Lean proves existence and uniqueness of
+the lifted equilibrium, permutation equivariance, and equality between its
+center-compliance coefficients and the reduced evaluator for every finite `n`.
+See [the physical bridge](RNT/V2/Physics/StarMatrix.lean) and
+[the coefficientwise theorem](RNT/V2/Physics/StarRadialBridge.lean).
 
 ## Executable evidence
+
+The executable consequence is visible in the recorded Apple M5 Max experiment.
+At `n = 11`, the repository's 78-value rank-aware recurrence materialized the
+same 364-coefficient output as its 4,194,304-word dense recurrence. Across
+paired runs, the measured ratio between those two named implementations was
+**245,844.61×**; the one-sided 95% lower bound was **245,391.44×**.
 
 Four separately implemented C++17 paths materialize the same canonically
 ordered coefficient array. At `n = 11` the recorded medians were:
@@ -169,135 +223,30 @@ algorithms, eight sizes, and 30 interleaved cycles per size. At `n = 11`, the
 paired dense/radial ratio had point estimate `245844.60684856673` and a
 one-sided 95% lower bound of `245391.44114210916`.
 
-Every path produced the same 364-coefficient binary64 output within the declared
-contract. Across the sweep, the worst recurrence residual was
-`1.3877787807814457e-17`, the worst pairwise relative disagreement was
-`1.7335266215106045e-13`, and the worst relative error against the exact Python
-`Fraction` oracle was `1.6659592014273654e-13`.
+At `n = 11`, the radial recurrence was about 4.3 times faster than the occupation
+recurrence and about 1.12 times faster than the direct finite challenger.
+The dense comparison measures the benefit of avoiding literal tensor
+enumeration; the structured comparisons measure the additional benefit of this
+recurrence among the implemented alternatives. These are host-specific
+measurements for the named output. The predeclared 10,000-fold gate for
+occupation against the fastest other structured path was not met.
 
-<details>
-<summary>Comparator boundary recorded by the benchmark</summary>
+The C++ timer includes coefficient allocation, recurrence, complete output
+materialization, and checksum. It excludes common ordering setup, process
+startup, compilation, diagnostics, serialization, and Python orchestration.
+The implementation is separate from Lean; its binary64 output is validated
+against exact rational coefficients under the recorded error contract.
 
-The protocol separately tested whether the generic occupation evaluator was
-10,000-fold faster than the fastest other symmetry-aware same-output path. It
-was not: the radial evaluator was about 4.3 times faster than occupation. The
-large recorded ratio in this README is therefore the literal dense recurrence
-divided by the radial recurrence, not a claim against every specialized solver.
+The independent 64-site diffusion-chain demonstrator computes seven response
+channels by an algebra-valued Thomas solve and a base-factorization/tangent
+route. It establishes correctness for one fixed stable system; it is not a
+runtime comparison.
 
-</details>
-
-<details>
-<summary>Artifact-bound n=11 benchmark certificate</summary>
-
-At eleven exchangeable response sites, RNT-LIGHT connects a 4,194,304-coordinate
-tensor carrier to 364 permutation-invariant coordinates and then proves that one
-named physical observable factors through 78 radial states.
-
-At $n=11$:
-
-| Exact carrier or sufficient state family | Count |
-|---|---:|
-| Dense tensor words | 4,194,304 |
-| Permutation occupations | 364 |
-| Radial center-compliance states | 78 |
-
-The dense-to-occupation, dense-to-radial, and occupation-to-radial coordinate
-ratios are all proved unbounded as $n$ grows. The statement is about exact
-coordinates for this observable. It is not a 78-dimensional reduction of the full
-lifted operator or equilibrium, does not assert that 78 is minimal, and is not an
-all-$n$ runtime or memory law.
-
-The versioned star artifact evaluates `n = 4..11`. Every path materializes the
-same canonically ordered $\binom{n+3}{3}$-coefficient array:
-
-| C++17 path | Internal states at `n = 11` | Materialized outputs |
-|---|---:|---:|
-| Dense word recurrence | 4,194,304 | 364 |
-| Generic occupation recurrence | 364 | 364 |
-| Operator-specific rank-aware recurrence | 78 | 364 |
-| Direct finite closed-form challenger | 78 | 364 |
-
-Exact Python `Fraction` oracles cover `n = 0..5` and agree with the Lean
-three-leaf table. Across the binary64 sweep, the worst recurrence residual was
-`1.3877787807814457e-17`, the worst pairwise relative disagreement was
-`1.7335266215106045e-13`, and the worst relative error against the exact oracle
-was `1.6659592014273654e-13`.
-
-On the recorded Apple M5 Max run at `n = 11`, 30 interleaved cycles produced:
-
-| Path | Median nanoseconds per evaluation |
-|---|---:|
-| Dense | 127,299,458.25 |
-| Occupation | 2,227.0718 |
-| Rank-aware | 518.4983 |
-| Closed challenger | 578.4827 |
-
-The paired dense/occupation ratio had point estimate `57160.69943639192` and a
-one-sided 95 percent lower bound of `57098.878150055716`. The paired dense/rank
-ratio had point estimate `245844.60684856673` and lower bound
-`245391.44114210916`. These are host-specific comparisons with the dense word
-recurrence, not a comparison with an external state-of-the-art solver and not an
-all-$n$ theorem.
-
-The versioned protocol predeclared a 10,000-fold acceptance threshold for the
-generic occupation candidate against the fastest other symmetry-aware same-output
-path. The candidate failed that threshold: the rank-aware path was about 4.3 times
-faster than occupation. The artifact preserves that negative result rather than
-turning the large dense ratios into a universal claim. Timing is observational
-and is not a CI threshold.
-
-</details>
-
-A second demonstrator evaluates a fixed 64-site diffusion chain by two
-independently organized routes. The seven-coordinate Thomas solve and the
-base-factorization/tangent calculation agree at the scale of
-$1.1644785943702618\times10^{-16}$. Finite differences, iterative relaxation,
-energy checks, exact small cases, and deliberately incorrect inverse formulas
-provide independent falsification routes.
-
-<details>
-<summary>64-site protocol and numerical certificate</summary>
-
-The executable case fixes a 64-site mass-shifted Dirichlet chain
-$A_0=\operatorname{tridiag}(-1,3,-1)$, the load
-$b_i=1+(i+1)/65$, and three adjacent edge perturbations at zero-based edges
-31, 32, and 33. It computes the seven response coefficients by two separately
-organized paths:
-
-1. one Thomas solve directly over the seven-coordinate algebra;
-2. one ordinary factorization of $A_0$, followed by seven tangent right-hand
-   side solves.
-
-In the provenance-bound binary64 observation, the paths agreed to
-$1.1644785943702618\times10^{-16}$ in the report's scaled infinity metric.
-The worst normalized coefficient residual was
-$6.3143934526074864\times10^{-15}$, and the smallest of the six response norms
-was $3.1792480383214047\times10^{-4}$. Across all six response channels, at
-least 5 consecutive finite-difference refinement ratios lay in $[3,5]$, and
-the worst channel's best relative error was
-$9.307217654202424\times10^{-7}$.
-
-A Richardson run with $\omega=1/4$ reached a normalized residual of
-$7.659282338435083\times10^{-12}$ in 86 steps and agreed with the direct
-response to $1.589792756178056\times10^{-11}$. The physical base-coordinate
-energy's maximum positive step was $0.8761455619598493$ machine epsilons,
-below the declared ceiling of 100. This iterative calculation is an independent
-check of the fixed example; it is not the machine-checked affine response flow.
-
-Negative controls reject the missing quadratic inverse term and one omitted required mixed ordering.
-Exact Lean canaries additionally prove $s^2\ne0$, $s^3=0$, $(1+s)^{-1}=1-s+s^2$, $\theta\ne0$, $\theta^2=0$, and vanishing of the one-factor cascade for every degree at least three.
-
-This demonstrator establishes correctness, nonvacuity, reproducibility, and
-auditability for one fixed stable system. It is not a runtime comparison or a
-general application result.
-
-</details>
-
-The complete protocol, compiler flags, operation counters, raw samples,
-residuals, hashes, and negative controls are recorded in the
-[Technical Validation Note](docs/TECHNICAL_VALIDATION.md), the
-[star benchmark artifact](artifacts/star-response-benchmark-v1.json), and the
-[response artifact](artifacts/response-jet-observation-v1.json).
+See the [Technical Validation Note](docs/TECHNICAL_VALIDATION.md) for numerical
+residuals, timing scope, operation counters, negative controls, and the two
+protocols. The [star artifact](artifacts/star-response-benchmark-v1.json) retains
+every timing sample; the [response artifact](artifacts/response-jet-observation-v1.json)
+records the chain calculation.
 
 ## Exact finite response calculus
 
@@ -483,6 +432,7 @@ import RNT
 #check RNT.binarySector_complement_pairing
 #check RNT.starBaseMatrix_posDef
 #check RNT.starSolve_spec
+#check RNT.starClosedCoefficient_three_table
 #check RNT.StarResponse.liftedStarApply_equivariant
 #check RNT.StarResponse.liftedStarSolution_fixed
 #check RNT.StarResponse.liftedStarMatrix_solution_unique
@@ -541,15 +491,10 @@ The release establishes three distinct levels of evidence:
 | **Executable validation** | Exact rational small cases, four same-output binary64 implementations for `n = 4..11`, one recorded CPU timing experiment, and the independent 64-site response case. |
 | **Research frontier** | Operator bridges for further physical families, accelerator-specific implementations, comparison with external specialized solvers, and independent novelty or patent review. |
 
-The `245,844.61×` number is the recorded ratio between two named same-output
-implementations on one machine. The `100,000,000:1` number is an exact
-coordinate ratio at `n = 17`. Neither is asserted as a universal runtime ratio.
-The radial theorem factors the center-compliance coefficient function; it is not
-a 171-dimensional model of the full lifted operator, and it does not claim
-minimality.
-
-The separate 64-site chain is a correctness demonstrator, not a performance
-comparison or a general application result.
+The radial values are a sufficient representation of center-compliance
+coefficients, with no claim of minimality or reduction of the full equilibrium
+to that dimension. Further applications require a proof for their actual
+operator, load, and observable.
 
 ## Origin, prior art, and research frontier
 
@@ -561,22 +506,24 @@ binomial pattern as a permutation-symmetric response problem, tested the
 interpretation against counterexamples, and connected the surviving result to
 Lean proofs, exact rational oracles, and independent executable paths.
 
-This is a completed vertical result inside a larger theory—not a claim that every
-part of the original RNT architecture has already been formalized.
+This release completes the star-response construction within the wider RNT
+program. Lattice, action, cascade, and synthesis extensions retain their own
+research questions and proof requirements.
 
 Hyper-dual arithmetic, symmetric and multisymmetric invariants,
 stars-and-bars counting, equitable quotients, recurrence closure, and Schur/Kron
 reduction are established ingredients. Relevant sources include
 [Fike–Alonso](https://doi.org/10.2514/6.2011-886),
 [Vaccarino](https://doi.org/10.5802/aif.2111), and
-[Rydh](https://doi.org/10.5802/aif.2312). The project-specific research claim is
-their formal and executable conjunction for the declared RNT response semantics
-and the named center-compliance observable.
+[Rydh](https://doi.org/10.5802/aif.2312). The contribution presented here is the
+explicit center-compliance
+factorization, recurrence, and physical-equilibrium proof described above,
+together with its independently implemented evaluation.
 
 The documented search through 2 September 2026 did not identify a publication
 containing that full conjunction. This is a bounded search result, not proof of
-global absence. No claim of world novelty, priority, patentability, or freedom
-to operate is authorized.
+global absence. The scoped review has not established worldwide novelty,
+priority, patentability, or freedom to operate.
 
 The dated search scope and closest-work comparison are in
 [`docs/PRIOR_ART.md`](docs/PRIOR_ART.md); the research chronology and evidence

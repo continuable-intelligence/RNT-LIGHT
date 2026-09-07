@@ -28,6 +28,7 @@ import RNT
 #check RNT.binarySector_complement_pairing
 #check RNT.starBaseMatrix_posDef
 #check RNT.starSolve_spec
+#check RNT.starClosedCoefficient_three_table
 #check RNT.StarResponse.liftedStarApply_equivariant
 #check RNT.StarResponse.liftedStarSolution_fixed
 #check RNT.StarResponse.liftedStarMatrix_solution_unique
