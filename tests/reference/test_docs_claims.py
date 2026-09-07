@@ -21,6 +21,16 @@ CHECKER_SPEC.loader.exec_module(DOCS_CHECKER)
 
 
 class DocumentationClaimMutationTests(unittest.TestCase):
+    def test_readme_mixed_response_sign_drift_is_rejected(self) -> None:
+        source = DOCS_CHECKER.README.read_text(encoding="utf-8")
+        original = "| Edge and ground on the same branch | `-4/125` |"
+        self.assertIn(original, source)
+        mutated = source.replace(original, original.replace("-4/125", "4/125"))
+        mutated += f"\n<!-- stale response table canary {original} -->\n"
+        with self.assertRaises(DOCS_CHECKER.DocumentationError) as raised:
+            DOCS_CHECKER.validate_response_example(mutated)
+        self.assertIn("three-branch response table drifted", str(raised.exception))
+
     def assert_readme_mutation_rejected(
         self,
         old: str,
