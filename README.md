@@ -372,7 +372,7 @@ Initial setup:
 
 ```bash
 python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements-lint.txt
+.venv/bin/python -m pip install --require-hashes -r requirements-lint.txt
 .venv/bin/python scripts/bootstrap_lint_tools.py
 ```
 

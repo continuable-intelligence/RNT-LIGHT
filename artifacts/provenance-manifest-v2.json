@@ -306,7 +306,7 @@
       "evidence": [
         {
           "path": ".github/workflows/lean.yml",
-          "sha256": "f1fe39334d40c5b194645969bed0c7209a6c31f5261fb59d690a8cbbb86cfcee"
+          "sha256": "9e36e02876b8b56ecd4516a7ef310a8d3208bf308776e70a589a8d21cf001d4a"
         },
         {
           "path": ".gitignore",
@@ -318,7 +318,7 @@
         },
         {
           "path": "README.md",
-          "sha256": "ee70eb8e6fa1ced23b5aeae4542e8d82e0f885373a67727cede7e80060dbe265"
+          "sha256": "83a0804603afe10aeda2ee9a1e8f72e743699891ec7e9de8615581b6269a2542"
         },
         {
           "path": "docs/PRIOR_ART.md",
@@ -354,7 +354,7 @@
         },
         {
           "path": "requirements-lint.txt",
-          "sha256": "69d59d4132abc2a1dbaa45e133005ee73640beed542187a7b69d4c4686a53177"
+          "sha256": "9ad74192422dc117b25f3f809edea6e5bb4cb76f7eaaf7d21232aa201a4d72ad"
         },
         {
           "path": "ruff.toml",
@@ -366,7 +366,7 @@
         },
         {
           "path": "scripts/check_docs.py",
-          "sha256": "399a7b7a88eef2fdb0210cc8ac2c618396414c4cfdce268838d1ca3fb342c8b2"
+          "sha256": "c167ce0771a1487a090845f3b6e33f9d1a00d2cfb23f0afcdc1da368543505a2"
         },
         {
           "path": "scripts/check_lean_surface.py",
@@ -432,7 +432,7 @@
       "evidence": [
         {
           "path": "README.md",
-          "sha256": "ee70eb8e6fa1ced23b5aeae4542e8d82e0f885373a67727cede7e80060dbe265"
+          "sha256": "83a0804603afe10aeda2ee9a1e8f72e743699891ec7e9de8615581b6269a2542"
         },
         {
           "path": "artifacts/star-response-benchmark-v1.json",
