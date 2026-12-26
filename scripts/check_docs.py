@@ -1927,7 +1927,10 @@ def validate_star_observation_artifact(
         f"and relative disagreements are `{max_pairwise_absolute}` and "
         f"`{max_pairwise_relative}`; worst relative error against the exact oracle is "
         f"`{max_exact_relative}`; and the smallest named channel magnitude is "
-        f"`{minimum_named_text}`."
+        f"`{minimum_named_text}`. The two independent `Fraction` paths cover `n = 0..5`; "
+        "the `n = 6..11` comparisons use the exact rational closed-form radial "
+        "coefficient function, which is checked against both oracle paths on `n = 0..5` "
+        "and linked to the Lean theorem `closedRadialTensor_eq_starCompliance` for all `n`."
     )
     require(
         paragraph_with_prefix(

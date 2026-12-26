@@ -334,7 +334,7 @@
         },
         {
           "path": "docs/TECHNICAL_VALIDATION.md",
-          "sha256": "03cba49d078c092b0abf7ada9e3ac84a57c629fc1aef2b71bdde8b11f8fa16c5"
+          "sha256": "a9d6e830282f481f2d6293f5605aec747eb5efb7f97d89cae26f93d14414943f"
         },
         {
           "path": "lake-manifest.json",
@@ -366,7 +366,7 @@
         },
         {
           "path": "scripts/check_docs.py",
-          "sha256": "802f21f3597141ed0e83797a74bb3d95b68d523a013adb37115f2cc7cc3e1975"
+          "sha256": "5939b5b2e987d6b5c3d09be3638dd940f0aec7a77666adeb9b08134d54e5b073"
         },
         {
           "path": "scripts/check_lean_surface.py",
@@ -440,7 +440,7 @@
         },
         {
           "path": "docs/TECHNICAL_VALIDATION.md",
-          "sha256": "03cba49d078c092b0abf7ada9e3ac84a57c629fc1aef2b71bdde8b11f8fa16c5"
+          "sha256": "a9d6e830282f481f2d6293f5605aec747eb5efb7f97d89cae26f93d14414943f"
         }
       ],
       "id": "runtime-10000x",
@@ -466,7 +466,7 @@
     },
     "status": "open"
   },
-  "generated_at": "2026-09-07T20:27:15Z",
+  "generated_at": "2026-12-26T04:20:09Z",
   "methodology": {
     "decision_authority": "human research lead",
     "process": "human-directed, AI-assisted mathematical research",

@@ -335,7 +335,7 @@ worst independent recurrence residual is
 `1.3877787807814457e-17`; worst pairwise absolute and relative disagreements
 are `3.469446951953614e-18` and `1.7335266215106045e-13`; worst relative error
 against the exact oracle is `1.6659592014273654e-13`; and the smallest named
-channel magnitude is `4.551661356395085e-4`.
+channel magnitude is `4.551661356395085e-4`. The two independent `Fraction` paths cover `n = 0..5`; the `n = 6..11` comparisons use the exact rational closed-form radial coefficient function, which is checked against both oracle paths on `n = 0..5` and linked to the Lean theorem `closedRadialTensor_eq_starCompliance` for all `n`.
 
 ### Recorded timing observation
 
@@ -368,8 +368,10 @@ observational and is never a correctness or CI threshold.
 ### Star negative controls and provenance
 
 The artifact rejects a missing quadratic inverse term, a missing recurrence
-factor, omitted orbit multiplicity, the wrong permutation orientation, and an
-asymmetric non-exchangeable input. It also checks that a two-factor global cube
+factor, omitted orbit multiplicity, and an asymmetric non-exchangeable input.
+Its wrong-permutation-orientation entry is an orientation-helper canary (a
+literal word comparison and a `permute_word` check), not an evaluator-level
+negative control. It also checks that a two-factor global cube
 is nonzero, distinguishes a common orbit coefficient from an orbit total, and
 handles the zero-leaf base case.
 
