@@ -21,7 +21,7 @@
       "id": "canonical-rnt-facade",
       "status": "Executable validation",
       "theorem_anchors": [],
-      "validation_command": "lake build check_all"
+      "validation_command": "lake build check_all && lake build RNTTest"
     },
     {
       "axiom_guards": [
@@ -78,7 +78,7 @@
           "source": "RNT/V2/Algebra/Occupation.lean"
         }
       ],
-      "validation_command": "lake build check_all"
+      "validation_command": "lake build check_all && lake build RNTTest"
     },
     {
       "axiom_guards": [
@@ -175,7 +175,7 @@
           "source": "RNT/V2/Physics/StarCompliance.lean"
         }
       ],
-      "validation_command": "lake build check_all"
+      "validation_command": "lake build check_all && lake build RNTTest"
     },
     {
       "axiom_guards": [
@@ -254,7 +254,7 @@
           "source": "RNT/V2/Algebra/DimensionGrowth.lean"
         }
       ],
-      "validation_command": "lake build check_all"
+      "validation_command": "lake build check_all && lake build RNTTest"
     },
     {
       "axiom_guards": [],
@@ -374,7 +374,7 @@
         },
         {
           "path": "scripts/check_provenance.py",
-          "sha256": "63c7a41ccde0a942723296e217ab72cf4474bcdeb7de19245088fe36fb48ee2d"
+          "sha256": "b104100371c30096d80dd760f9bd1000d35dd9eec418a259514f1680f6a0c376"
         },
         {
           "path": "scripts/check_static_analysis.py",

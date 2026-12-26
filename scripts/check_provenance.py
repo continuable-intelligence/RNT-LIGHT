@@ -203,22 +203,22 @@ EXPECTED_CLAIM_STATUSES = {
 EXPECTED_CLAIM_CONTENT = {
     "canonical-rnt-facade": (
         "The canonical import RNT exposes the verified public surface without a legacy compatibility layer.",
-        "lake build check_all",
+        "lake build check_all && lake build RNTTest",
         "This checks the canonical import and public declaration surface; it is not a mathematical novelty claim.",
     ),
     "permutation-occupation-algebra": (
         "For the B4 response carrier, Lean verifies the tensor dimension, permutation-invariant occupation coordinates, transported multiplication, and binary-sector complement pairing.",
-        "lake build check_all",
+        "lake build check_all && lake build RNTTest",
         "The theorem concerns the declared B4 carrier and its permutation invariants; it does not establish a universal compression theorem.",
     ),
     "equivariant-star-compliance": (
         "Lean verifies the named star equilibrium, permutation equivariance, uniqueness, and dense-to-occupation center-compliance equality for every finite leaf count.",
-        "lake build check_all",
+        "lake build check_all && lake build RNTTest",
         "The theorem is specific to the named exchangeable star and center-compliance observable.",
     ),
     "star-radial-center-compliance": (
         "For the named star observable, Lean verifies factorization through active and mixed counts, the exact three-level coordinate ledger, and unbounded coordinate-count ratios.",
-        "lake build check_all",
+        "lake build check_all && lake build RNTTest",
         "This is an observable-specific sufficient-coordinate theorem, not full-operator reduction, minimality, or an all-n timing law.",
     ),
     "star-response-executable": (
