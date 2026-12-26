@@ -1,6 +1,6 @@
 # RNT-LIGHT
 
-[![Lean 4 CI](https://github.com/alvovich/RNT-LIGHT/actions/workflows/lean.yml/badge.svg)](https://github.com/alvovich/RNT-LIGHT/actions/workflows/lean.yml)
+[![Lean 4 CI](https://github.com/continuable-intelligence/RNT-LIGHT/actions/workflows/lean.yml/badge.svg)](https://github.com/continuable-intelligence/RNT-LIGHT/actions/workflows/lean.yml)
 [![Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
 **Research program and project direction:** Andrei Sorokin.

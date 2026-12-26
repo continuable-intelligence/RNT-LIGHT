@@ -210,7 +210,7 @@ EXPECTED_CLAIM_LEDGER = (
     ),
 )
 HERO = "Prove the symmetry. Remove the redundant computation."
-BADGE_TARGET = "https://github.com/alvovich/RNT-LIGHT/actions/workflows/lean.yml"
+BADGE_TARGET = "https://github.com/continuable-intelligence/RNT-LIGHT/actions/workflows/lean.yml"
 BADGE_IMAGE = f"{BADGE_TARGET}/badge.svg"
 REPRODUCTION_COMMAND = ".venv/bin/python scripts/reproduce.py"
 DOI = "https://doi.org/10.2514/6.2011-886"
