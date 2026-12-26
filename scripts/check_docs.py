@@ -30,7 +30,7 @@ TECHNICAL = ROOT / "docs" / "TECHNICAL_VALIDATION.md"
 PROVENANCE_NOTE = ROOT / "docs" / "PROVENANCE.md"
 PRIOR_ART = ROOT / "docs" / "PRIOR_ART.md"
 EXPECTED_PRIOR_ART_SHA256 = (
-    "efa6a3e5536aa118a066d13f38a715c2a35a86b84bb4dc0f6616dc41f023950a"
+    "4a9a493f5e000f2b61b1cd6dca6c80fb5b930c99d1e19205b980c33ce989feb6"
 )
 FRONTIER = ROOT / "docs" / "RESEARCH_PROGRAM.md"
 EXAMPLES = ROOT / "docs" / "READMEExamples.lean"
@@ -59,7 +59,7 @@ EXPECTED_PRIOR_ART_SOURCES = (
         "2010",
     ),
     (
-        "W. Godsil and W. Martin",
+        "C. Godsil and W. Martin",
         "Quotients of association schemes",
         "https://doi.org/10.1016/0097-3165%2895%2990050-0",
         "1995",

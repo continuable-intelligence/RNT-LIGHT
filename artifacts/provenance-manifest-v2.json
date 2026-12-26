@@ -322,7 +322,7 @@
         },
         {
           "path": "docs/PRIOR_ART.md",
-          "sha256": "efa6a3e5536aa118a066d13f38a715c2a35a86b84bb4dc0f6616dc41f023950a"
+          "sha256": "4a9a493f5e000f2b61b1cd6dca6c80fb5b930c99d1e19205b980c33ce989feb6"
         },
         {
           "path": "docs/PROVENANCE.md",
@@ -366,7 +366,7 @@
         },
         {
           "path": "scripts/check_docs.py",
-          "sha256": "5939b5b2e987d6b5c3d09be3638dd940f0aec7a77666adeb9b08134d54e5b073"
+          "sha256": "399a7b7a88eef2fdb0210cc8ac2c618396414c4cfdce268838d1ca3fb342c8b2"
         },
         {
           "path": "scripts/check_lean_surface.py",
@@ -417,7 +417,7 @@
       "evidence": [
         {
           "path": "docs/PRIOR_ART.md",
-          "sha256": "efa6a3e5536aa118a066d13f38a715c2a35a86b84bb4dc0f6616dc41f023950a"
+          "sha256": "4a9a493f5e000f2b61b1cd6dca6c80fb5b930c99d1e19205b980c33ce989feb6"
         }
       ],
       "id": "operator-specific-novelty",
@@ -462,11 +462,11 @@
       "result": "scoped_no_full_conjunction_identified",
       "searched_through": "2026-09-02",
       "source": "docs/PRIOR_ART.md",
-      "source_sha256": "efa6a3e5536aa118a066d13f38a715c2a35a86b84bb4dc0f6616dc41f023950a"
+      "source_sha256": "4a9a493f5e000f2b61b1cd6dca6c80fb5b930c99d1e19205b980c33ce989feb6"
     },
     "status": "open"
   },
-  "generated_at": "2026-12-26T04:20:09Z",
+  "generated_at": "2026-12-26T05:01:50Z",
   "methodology": {
     "decision_authority": "human research lead",
     "process": "human-directed, AI-assisted mathematical research",
