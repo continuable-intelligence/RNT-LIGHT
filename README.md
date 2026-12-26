@@ -384,9 +384,9 @@ Complete reproduction:
 
 The gate builds and tests the Lean library, compiles the README witnesses,
 checks the axiom surface, replays the exact and binary64 artifacts, exercises
-negative controls, regenerates statistics, verifies local documentation, and
-applies warning-clean static analysis to the tracked Lean, Python, C++17,
-shell, workflow, and JSON surfaces.
+negative controls, verifies the generated statistics, checks local
+documentation, and applies warning-clean static analysis to the tracked Lean,
+Python, C++17, shell, workflow, and JSON surfaces.
 
 It checks every promoted repository claim against its declared local evidence
 class. Historical, novelty, patent, freedom-to-operate, and external-review
@@ -537,5 +537,7 @@ versioned provenance artifacts.
 
 Contributions are welcome when a proposed extension identifies its operator and
 observable, states its evidence class, proves the required bridge, and includes
-an independent falsification path. RNT-LIGHT is distributed under the
-[Apache License 2.0](LICENSE).
+an independent falsification path. See
+[CONTRIBUTING.md](CONTRIBUTING.md) for setup, release-gate, and pull-request
+expectations, and [SECURITY.md](SECURITY.md) for private vulnerability
+reporting. RNT-LIGHT is distributed under the [Apache License 2.0](LICENSE).

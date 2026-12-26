@@ -318,7 +318,7 @@
         },
         {
           "path": "README.md",
-          "sha256": "91f231d9aad584d40a79429d9fa4185d2f3a9f0db18ded28d73150e8b509e1f5"
+          "sha256": "ee70eb8e6fa1ced23b5aeae4542e8d82e0f885373a67727cede7e80060dbe265"
         },
         {
           "path": "docs/PRIOR_ART.md",
@@ -366,7 +366,7 @@
         },
         {
           "path": "scripts/check_docs.py",
-          "sha256": "0f8bfbc0e8ec44d41ed668671c724263658fdf171cb05df2a345760ab62d0a91"
+          "sha256": "802f21f3597141ed0e83797a74bb3d95b68d523a013adb37115f2cc7cc3e1975"
         },
         {
           "path": "scripts/check_lean_surface.py",
@@ -432,7 +432,7 @@
       "evidence": [
         {
           "path": "README.md",
-          "sha256": "91f231d9aad584d40a79429d9fa4185d2f3a9f0db18ded28d73150e8b509e1f5"
+          "sha256": "ee70eb8e6fa1ced23b5aeae4542e8d82e0f885373a67727cede7e80060dbe265"
         },
         {
           "path": "artifacts/star-response-benchmark-v1.json",
@@ -466,7 +466,7 @@
     },
     "status": "open"
   },
-  "generated_at": "2026-09-02T19:24:00Z",
+  "generated_at": "2026-09-07T20:27:15Z",
   "methodology": {
     "decision_authority": "human research lead",
     "process": "human-directed, AI-assisted mathematical research",
