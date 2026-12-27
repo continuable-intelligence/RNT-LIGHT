@@ -25,6 +25,93 @@
     },
     {
       "axiom_guards": [
+        "RNT.V2.Jet2",
+        "RNT.V2.evalJet2",
+        "RNT.V2.finrank_responseAlgebra",
+        "RNT.V2.matrix_perturbed_inverse_formula_two_sided",
+        "RNT.V2.polynomial_aeval_taylor_order_two",
+        "RNT.V2.presentationAlgEquiv",
+        "RNT.V2.responseTensorPower_finrank"
+      ],
+      "ceiling": "The inverse formula assumes a two-sided base inverse. The Taylor identity concerns the declared polynomial evaluation in this algebra.",
+      "claim": "Lean verifies the seven-dimensional response algebra, its exact two-sided inverse formula for matrix perturbations in the response ideal, the typed second-order polynomial response, and the tensor power dimension.",
+      "evidence": [
+        {
+          "path": "RNT/V2/Algebra/FiniteInverse.lean",
+          "sha256": "8f8b961d2101ebdc7004ba07ab4429ee2b946fd73bb9fce128e9502c0205a09f"
+        },
+        {
+          "path": "RNT/V2/Algebra/Model.lean",
+          "sha256": "d6571c1eb10d70f2a90be5a7138357b8cc402fd4151accaa553f9f5b57b6af5e"
+        },
+        {
+          "path": "RNT/V2/Algebra/Presentation.lean",
+          "sha256": "4c8598e94b4d33695594747e819a4cfa5ed7aece05ab3aa92b4aa8f8dbba9f7a"
+        },
+        {
+          "path": "RNT/V2/Algebra/TensorPower.lean",
+          "sha256": "3944648746fd8bab13ac8fd7b1670adbbefd5816c20af795a2ec256bde82a843"
+        },
+        {
+          "path": "RNT/V2/Jet/Polynomial.lean",
+          "sha256": "107eea9993936f4278dbc11f42f7b6b2348eec132dd5f6887b56932cdeaaffdc"
+        },
+        {
+          "path": "RNT/V2/Jet/Response.lean",
+          "sha256": "eb89df0fa392a5b93d18b6ca7be06082a59fc890574621677883a4acc93db381"
+        },
+        {
+          "path": "RNTTest/PublicSurface.lean",
+          "sha256": "d14291d64c0410eb905c4c01825b3a215f1059d55bcaac69732c452ff934af63"
+        },
+        {
+          "path": "RNTTest/V2/Axioms.lean",
+          "sha256": "fe8579715628a882bb97129ee039f73ec0deddaf865627d84216d6a6449e8874"
+        }
+      ],
+      "id": "response-algebra-calculus",
+      "status": "Machine-checked",
+      "theorem_anchors": [
+        {
+          "kernel": "RNT.V2.Jet2",
+          "public": "RNT.Jet2",
+          "source": "RNT/V2/Jet/Response.lean"
+        },
+        {
+          "kernel": "RNT.V2.evalJet2",
+          "public": "RNT.evalJet2",
+          "source": "RNT/V2/Jet/Response.lean"
+        },
+        {
+          "kernel": "RNT.V2.finrank_responseAlgebra",
+          "public": "RNT.finrank_responseAlgebra",
+          "source": "RNT/V2/Algebra/Model.lean"
+        },
+        {
+          "kernel": "RNT.V2.matrix_perturbed_inverse_formula_two_sided",
+          "public": "RNT.matrix_perturbed_inverse_formula_two_sided",
+          "source": "RNT/V2/Algebra/FiniteInverse.lean"
+        },
+        {
+          "kernel": "RNT.V2.polynomial_aeval_taylor_order_two",
+          "public": "RNT.polynomial_aeval_taylor_order_two",
+          "source": "RNT/V2/Jet/Polynomial.lean"
+        },
+        {
+          "kernel": "RNT.V2.presentationAlgEquiv",
+          "public": "RNT.presentationAlgEquiv",
+          "source": "RNT/V2/Algebra/Presentation.lean"
+        },
+        {
+          "kernel": "RNT.V2.responseTensorPower_finrank",
+          "public": "RNT.responseTensorPower_finrank",
+          "source": "RNT/V2/Algebra/TensorPower.lean"
+        }
+      ],
+      "validation_command": "lake build check_all && lake build RNTTest"
+    },
+    {
+      "axiom_guards": [
         "RNT.V2.binarySector_complement_pairing",
         "RNT.V2.cellResponseTensorPower_finrank",
         "RNT.V2.occupationCoordinateEquiv",
@@ -181,6 +268,7 @@
       "axiom_guards": [
         "RNT.V2.StarResponse.invariantStarCompliance_eq_radialLift",
         "RNT.V2.StarResponse.occupationConvolution_starZ_radial_finite",
+        "RNT.V2.StarResponse.radialOccupationFiberEquiv",
         "RNT.V2.StarResponse.starResponse_carrier_dimensions",
         "RNT.V2.StarResponse.starResponse_carrier_dimensions_eleven",
         "RNT.V2.dense_to_occupation_coordinate_ratio_unbounded",
@@ -227,6 +315,11 @@
           "kernel": "RNT.V2.StarResponse.occupationConvolution_starZ_radial_finite",
           "public": "RNT.StarResponse.occupationConvolution_starZ_radial_finite",
           "source": "RNT/V2/Physics/StarRadialQuotient.lean"
+        },
+        {
+          "kernel": "RNT.V2.StarResponse.radialOccupationFiberEquiv",
+          "public": "RNT.StarResponse.radialOccupationFiberEquiv",
+          "source": "RNT/V2/Physics/StarRadialFibers.lean"
         },
         {
           "kernel": "RNT.V2.StarResponse.starResponse_carrier_dimensions",
@@ -374,7 +467,7 @@
         },
         {
           "path": "scripts/check_provenance.py",
-          "sha256": "63c7a41ccde0a942723296e217ab72cf4474bcdeb7de19245088fe36fb48ee2d"
+          "sha256": "7ddba4447b75e1a0e143c0fe60ffa1879f752be35047e23d95cea310cffa0894"
         },
         {
           "path": "scripts/check_static_analysis.py",
