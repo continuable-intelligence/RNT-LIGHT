@@ -16,7 +16,13 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 ARTIFACT = ROOT / "artifacts" / "release-stats-v1.json"
 IGNORED_PARTS = {".git", ".lake"}
 RELEASE_ARTIFACTS = (
+    ".github/ISSUE_TEMPLATE/mathematics.md",
+    ".github/ISSUE_TEMPLATE/reproduction.md",
+    ".github/PULL_REQUEST_TEMPLATE.md",
     ".github/workflows/lean.yml",
+    "CITATION.cff",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
     ".gitignore",
     "LICENSE",
     "README.md",

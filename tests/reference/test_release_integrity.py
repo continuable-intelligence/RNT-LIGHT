@@ -7,6 +7,7 @@ import importlib.util
 import io
 import json
 import pathlib
+import re
 import sys
 import tempfile
 import unittest
@@ -105,9 +106,31 @@ class ReleaseIntegrityMutationTests(unittest.TestCase):
         self.assertEqual(ordinary["PYTHONDONTWRITEBYTECODE"], "1")
         self.assertEqual(ordinary["PYTHONWARNINGS"], "error")
 
+    def test_release_workflow_uses_pinned_inputs(self) -> None:
+        workflow = (ROOT / ".github/workflows/lean.yml").read_text(encoding="utf-8")
+        refs = re.findall(r"(?m)^\s*(?:- )?uses: (\S+)", workflow)
+        self.assertTrue(refs)
+        for ref in refs:
+            self.assertRegex(ref, r"^actions/[a-z-]+@[a-f0-9]{40}$")
+        self.assertIn("runs-on: ubuntu-24.04", workflow)
+        self.assertIn("contents: read", workflow)
+        self.assertIn("persist-credentials: false", workflow)
+        self.assertIn("fetch-depth: 0", workflow)
+        self.assertIn(
+            "--require-hashes --only-binary=:all: -r requirements-lint.txt", workflow
+        )
+        self.assertRegex(workflow, r'[0-9a-f]{64}  \$archive" \| sha256sum --check -')
+        self.assertLess(workflow.index("sha256sum --check"), workflow.index("tar -xzf"))
+
     def test_full_gate_surface_is_in_integrity_set(self) -> None:
         required = {
+            ".github/ISSUE_TEMPLATE/mathematics.md",
+            ".github/ISSUE_TEMPLATE/reproduction.md",
+            ".github/PULL_REQUEST_TEMPLATE.md",
             ".github/workflows/lean.yml",
+            "CITATION.cff",
+            "CONTRIBUTING.md",
+            "SECURITY.md",
             ".gitignore",
             "LICENSE",
             "README.md",

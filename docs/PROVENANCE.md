@@ -83,7 +83,7 @@ On the recorded Apple M5 Max run, the generic occupation evaluator's paired dens
 For the explicitly defined exchangeable edge/ground-perturbed star with unit
 center load over `B4`, Lean proves that the named center-compliance coefficient
 function factors through `(active,mixed)`. The exact coordinate ledger is
-\(4^n\), \(\binom{n+3}{3}\), and \(\binom{n+2}{2}\); at `n = 11` the counts
+$4^n$, $\binom{n+3}{3}$, and $\binom{n+2}{2}$; at `n = 11` the counts
 are 4,194,304, 364, and 78. Lean also proves that all three corresponding
 coordinate-count ratios are unbounded in `n`.
 

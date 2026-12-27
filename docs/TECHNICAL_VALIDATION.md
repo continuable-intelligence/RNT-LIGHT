@@ -32,7 +32,7 @@ $$
 
 and the basis $[1,e_1,e_2,t,e_{12},e_{1t},e_{2t}]$. The augmentation ideal
 $m$ is maximal, $A/m\simeq\mathbb C$, $m^2\ne0$, $m^3=0$, and
-$\dim_\mathbb C(m/m^2)=3$.
+$\dim_{\mathbb{C}}(m/m^2)=3$.
 
 ### Full multiplication table
 
@@ -92,7 +92,7 @@ Formal anchors:
 
 ## Exact four-site oracle and dynamics
 
-The rational oracle fixes $A_0=\operatorname{tridiag}(-1,3,-1)$, three
+The rational oracle fixes $A_0=\mathrm{tridiag}(-1,3,-1)$, three
 adjacent unit edge matrices, and the four-site load $b_i=1+(i+1)/5$. Lean
 checks the base equation, three first-response equations, three mixed-response
 equations, and uniqueness of every solution. The seven vectors are bundled as

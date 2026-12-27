@@ -464,7 +464,13 @@ EXPECTED_EVIDENCE_PATHS = {
         "tests/reference/test_star_response.py",
     },
     "release-evidence-contract": {
+        ".github/ISSUE_TEMPLATE/mathematics.md",
+        ".github/ISSUE_TEMPLATE/reproduction.md",
+        ".github/PULL_REQUEST_TEMPLATE.md",
         ".github/workflows/lean.yml",
+        "CITATION.cff",
+        "CONTRIBUTING.md",
+        "SECURITY.md",
         ".gitignore",
         "LICENSE",
         "README.md",

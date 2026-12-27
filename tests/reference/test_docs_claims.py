@@ -113,6 +113,27 @@ class DocumentationClaimMutationTests(unittest.TestCase):
             "README scale table drifted",
         )
 
+    def test_github_math_on_nested_pages(self) -> None:
+        with tempfile.TemporaryDirectory(dir=ROOT) as directory:
+            path = pathlib.Path(directory) / "example.md"
+            path.write_text(r"$\mathrm{span}(x,y)$", encoding="utf-8")
+            DOCS_CHECKER.validate_github_math(path)
+            for markup, reason in (
+                (r"$\operatorname{span}(x,y)$", "unsupported GitHub math macro"),
+                (r"\(x^2\)", "dollar delimiters"),
+                (r"\[x^2\]", "dollar delimiters"),
+                ("all-$n$", "after a space"),
+                (r"$x\;y$", "spacing command"),
+                ("$$\nx\n=\ny\n$$", "heading inside math"),
+                ("<details>\n$$\nx\n$$\n</details>", "inline math in details"),
+            ):
+                with self.subTest(markup=markup):
+                    path.write_text(markup, encoding="utf-8")
+                    with self.assertRaisesRegex(
+                        DOCS_CHECKER.DocumentationError, reason
+                    ):
+                        DOCS_CHECKER.validate_github_math(path)
+
     def test_external_probe_set_includes_prior_art_links(self) -> None:
         with mock.patch.object(DOCS_CHECKER, "probe_url") as probe:
             links = DOCS_CHECKER.validate_document_links(skip_external=False)

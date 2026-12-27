@@ -101,9 +101,9 @@ formulas for every finite $n$
 $$
 \boxed{
 4^n
-\;\longrightarrow\;
+\longrightarrow
 \binom{n+3}{3}
-\;\longrightarrow\;
+\longrightarrow
 \binom{n+2}{2}
 }.
 $$
@@ -141,8 +141,8 @@ recorded execution measurements cover `n = 4..11`.
 Each branch carries the four-coordinate hyper-dual cell
 
 $$
-B_4=\operatorname{span}
-\{1,\varepsilon_1,\varepsilon_2,\varepsilon_1\varepsilon_2\}
+B_4=\mathrm{span}_{\mathbb{C}}
+(1,\varepsilon_1,\varepsilon_2,\varepsilon_1\varepsilon_2)
 \subset A_7.
 $$
 
@@ -181,9 +181,7 @@ $i$, while $C_i=e_ie_i^\top$ perturbs the leaf-ground term. The lifted operator
 and observable are
 
 $$
-\widehat H_n
-=
-H_0(n)+
+\widehat H_n=H_0(n)+
 \sum_{i=1}^{n}
 \left(
 \varepsilon_{1,i}B_i+\varepsilon_{2,i}C_i
@@ -285,12 +283,7 @@ finite-module carrier, exact rational oracle, and affine response flow are docum
 The zero-differential weight complex has ordinary dimensions $(1,2,2,2)$. Its
 ordinary degree-three object remains two-dimensional. Only the explicitly
 selected quotient
-
-$$
-\mathrm{ChosenH3}=H^3/
-\langle[\varepsilon_1\theta]-[\varepsilon_2\theta]\rangle
-$$
-
+$\mathrm{ChosenH3}=H^3/\langle [\varepsilon_1\theta]-[\varepsilon_2\theta]\rangle$
 is one-dimensional.
 
 `ResponseTensorPower n` is Mathlib's genuine tensor power over $\mathbb C$, and
@@ -368,11 +361,24 @@ The canonical public root is `import RNT`. The project pins Lean
 `v4.21.0-rc3` and Mathlib commit
 `48cebe313b2cc4203ff3f01ccaa171dc6197a528`.
 
+To reproduce version `v1.0.0`, use a full Git clone and check out the tag.
+The validator reads the benchmark's source commit and checks its ancestry.
+A source ZIP does not include that history.
+
+```bash
+git clone https://github.com/continuable-intelligence/RNT-LIGHT.git
+cd RNT-LIGHT
+git switch --detach v1.0.0
+```
+
+For development, stay on your working branch. Use Python 3.10 or newer,
+Node.js, a C++17 compiler and Lean via elan. CI uses Python 3.12 on Ubuntu 24.04.
+
 Initial setup:
 
 ```bash
 python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements-lint.txt
+.venv/bin/python -m pip install --require-hashes --only-binary=:all: -r requirements-lint.txt
 .venv/bin/python scripts/bootstrap_lint_tools.py
 ```
 
@@ -538,5 +544,8 @@ versioned provenance artifacts.
 
 Contributions are welcome when a proposed extension identifies its operator and
 observable, states its evidence class, proves the required bridge, and includes
-an independent falsification path. RNT-LIGHT is distributed under the
-[Apache License 2.0](LICENSE).
+an independent falsification path. Changes to `main` require a pull request
+and the **Green release gate**.
+
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) ·
+[Cite RNT-LIGHT v1.0.0](CITATION.cff) · [Apache License 2.0](LICENSE)

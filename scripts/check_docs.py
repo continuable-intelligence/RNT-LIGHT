@@ -30,7 +30,7 @@ TECHNICAL = ROOT / "docs" / "TECHNICAL_VALIDATION.md"
 PROVENANCE_NOTE = ROOT / "docs" / "PROVENANCE.md"
 PRIOR_ART = ROOT / "docs" / "PRIOR_ART.md"
 EXPECTED_PRIOR_ART_SHA256 = (
-    "4a9a493f5e000f2b61b1cd6dca6c80fb5b930c99d1e19205b980c33ce989feb6"
+    "031378a20a11d7e5694bc51cea70f08d099f5a22a60f9b36785bb34a109abb84"
 )
 FRONTIER = ROOT / "docs" / "RESEARCH_PROGRAM.md"
 EXAMPLES = ROOT / "docs" / "READMEExamples.lean"
@@ -474,6 +474,23 @@ def validate_public_language() -> None:
             )
 
 
+def validate_github_math(path: pathlib.Path) -> None:
+    """Catch math markup that GitHub rejects or renders as plain text."""
+    text = without_html_comments(path.read_text(encoding="utf-8"))
+    for pattern, message in (
+        (r"\\operatorname\b", "unsupported GitHub math macro"),
+        (r"\\[([]", "use dollar delimiters for GitHub math"),
+        (r"\w-\$[^$\n]+\$", "place inline math after a space"),
+        (r"\\;", "Markdown strips the backslash from this spacing command"),
+        (r"(?ms)^ *\$\$ *\n(?:(?!^ *\$\$).)*?^ *=+ *$", "heading inside math"),
+        (r"(?is)<details\b(?:(?!</details>).)*?\$\$", "use inline math in details"),
+    ):
+        match = re.search(pattern, text)
+        if match:
+            line = text.count("\n", 0, match.start()) + 1
+            raise DocumentationError(f"{path.relative_to(ROOT)}:{line}: {message}")
+
+
 def markdown_links(path: pathlib.Path) -> Iterable[str]:
     text = path.read_text(encoding="utf-8")
     yield from re.findall(r"!?(?:\[[^\]]*\])\(([^)]+)\)", text)
@@ -674,7 +691,7 @@ def validate_prior_art() -> None:
         "The number 78 is not claimed to be minimal.",
         "full lifted operator",
         "full equilibrium",
-        "not establish the all-\\(n\\) theorem",
+        "not establish the theorem for all $n$",
         "MathSciNet",
         "zbMATH",
         "Scopus",
@@ -917,15 +934,29 @@ def compile_readme_example(readme: str) -> None:
 
 def validate_reproduction_entrypoint(readme: str) -> None:
     blocks = fenced_blocks(readme, "bash")
+    citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+    version = re.search(
+        r'^version: "([0-9]+[.][0-9]+[.][0-9]+)"$', citation, re.MULTILINE
+    )
+    require(version is not None, "missing citation version")
+    assert version is not None
+    tag = "v" + version.group(1)
+    require(f"/releases/tag/{tag}" in citation, "citation URL and version differ")
+    checkout = (
+        "git clone https://github.com/continuable-intelligence/RNT-LIGHT.git\n"
+        "cd RNT-LIGHT\n"
+        f"git switch --detach {tag}\n"
+    )
     setup = (
         "python3 -m venv .venv\n"
-        ".venv/bin/python -m pip install -r requirements-lint.txt\n"
+        ".venv/bin/python -m pip install --require-hashes --only-binary=:all: -r requirements-lint.txt\n"
         ".venv/bin/python scripts/bootstrap_lint_tools.py"
     )
     require(
         blocks
         == [
             REPRODUCTION_COMMAND + "\n",
+            checkout,
             setup + "\n",
             REPRODUCTION_COMMAND + "\n",
         ],
@@ -2542,9 +2573,17 @@ def run_stats_check() -> None:
 
 
 def validate_document_links(skip_external: bool) -> set[str]:
-    links = validate_local_links((README, TECHNICAL, PROVENANCE_NOTE, FRONTIER))
-    prior_art_links = validate_local_links((PRIOR_ART,))
-    all_links = links | prior_art_links
+    tracked = subprocess.check_output(
+        ["git", "ls-files", "-z", "--", "*.md"], cwd=ROOT, text=True
+    )
+    pages = [ROOT / path for path in tracked.split("\0") if path]
+    for page in pages:
+        validate_github_math(page)
+    # Check local targets everywhere. Authenticated submission forms in the
+    # contributor and security policies are outside the public URL probes.
+    public = (README, TECHNICAL, PROVENANCE_NOTE, FRONTIER, PRIOR_ART)
+    validate_local_links([page for page in pages if page not in public])
+    all_links = validate_local_links(public)
     if not skip_external:
         for link in sorted(all_links):
             probe_url(link)

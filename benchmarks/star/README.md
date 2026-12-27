@@ -2,10 +2,10 @@
 
 This directory independently evaluates the compliance observable
 
-\[
-J_n=e_0^\mathsf{T}
+$$
+J_n=e_0^\top
 \left(H_0+\sum_i(x_iB_i+y_iC_i)\right)^{-1}e_0
-\]
+$$
 
 from the machine-checked exchangeable-star model. The executable code does not
 link Lean or consume generated theorem output.
