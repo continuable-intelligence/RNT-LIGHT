@@ -80,6 +80,12 @@ class ProvenanceMutationTests(unittest.TestCase):
         )
         self.assertIn("future", message)
 
+    def test_binding_before_star_benchmark_is_rejected(self) -> None:
+        message = self.validate_mutation(
+            lambda data: data.update({"generated_at": "2026-09-02T19:24:00Z"})
+        )
+        self.assertIn("evidence binding predates the star benchmark", message)
+
     def test_workstream_id_must_be_anonymous(self) -> None:
         def mutate(data: dict[str, object]) -> None:
             workstreams = data["workstreams"]

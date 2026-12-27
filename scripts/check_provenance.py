@@ -1348,6 +1348,8 @@ def validate(
     data = read_json(manifest_path)
     expect_keys(data, TOP_LEVEL_KEYS, "provenance manifest")
     require(data["schema"] == "rnt-light.provenance.v2", "provenance schema drift")
+    # generated_at dates the latest evidence binding, not the original research.
+    # The bound star benchmark must already exist when that binding is made.
     generated = parse_instant(
         as_string(data["generated_at"], "generated_at"), "generated_at"
     )
@@ -1355,6 +1357,13 @@ def validate(
         generated <= datetime_module.datetime.now(datetime_module.timezone.utc),
         "provenance timestamp is in the future",
     )
+    star = read_json(ROOT / "artifacts" / "star-response-benchmark-v1.json")
+    provenance = as_dict(star.get("provenance"), "star benchmark provenance")
+    recorded = parse_instant(
+        as_string(provenance.get("generated_at_utc"), "generated_at_utc"),
+        "star benchmark timestamp",
+    )
+    require(generated >= recorded, "evidence binding predates the star benchmark")
     validate_repository(data)
     validate_original_program(data)
     validate_methodology(data)

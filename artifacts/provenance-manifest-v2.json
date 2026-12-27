@@ -494,7 +494,7 @@
         },
         {
           "path": "scripts/check_provenance.py",
-          "sha256": "ec540533f84e9be08caea9b332a88ddfbac3eca24e7b851de460f949e0e0d236"
+          "sha256": "ff8b5e2e5c480b2f0b6518cfd463ca7c071fe7940a2884f4b7b04e74ccefe5ab"
         },
         {
           "path": "scripts/check_static_analysis.py",
@@ -514,7 +514,7 @@
         },
         {
           "path": "tests/reference/test_provenance.py",
-          "sha256": "96d062fb446c4ceaa05a58be13b11f5072770e05816edac1491bd0f203c917b1"
+          "sha256": "cb7dac1a0329fdaef8c2dec3ba536686c2a40fd1aa57f4228c820dc8c5dee03c"
         },
         {
           "path": "tests/reference/test_release_integrity.py",
@@ -586,7 +586,7 @@
     },
     "status": "open"
   },
-  "generated_at": "2026-12-27T22:04:40Z",
+  "generated_at": "2026-12-27T22:15:19Z",
   "methodology": {
     "decision_authority": "human research lead",
     "process": "human-directed, AI-assisted mathematical research",
