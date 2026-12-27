@@ -458,7 +458,7 @@
         },
         {
           "path": "README.md",
-          "sha256": "e3e853daebdefda14ec833e3075f9dfe4a1d497cc061239b93b59c91f098e936"
+          "sha256": "900d78cd0ec95020be050687b9c3f9d183b56bfcc5c78e997d84c31a7acc6801"
         },
         {
           "path": "SECURITY.md",
@@ -470,7 +470,7 @@
         },
         {
           "path": "docs/PROVENANCE.md",
-          "sha256": "2716428c6501befc4245e99a1469a6d414369fb012492c6c4f6a509c1606411b"
+          "sha256": "9ca1e49365d50fdb381dd56c44ff08659c3d3f1d3f40e198d3eaf7e0f8fb6eec"
         },
         {
           "path": "docs/RESEARCH_PROGRAM.md",
@@ -518,7 +518,7 @@
         },
         {
           "path": "scripts/check_provenance.py",
-          "sha256": "183ea2a2a0dfe541b7418f956a99d851c39bc99b79749f2500ae7df5ae0e310b"
+          "sha256": "74a31fac04cc1fb7009e6c3777948c7bccc3f45241164fd2620e80eb9a5049a0"
         },
         {
           "path": "scripts/check_static_analysis.py",
@@ -538,7 +538,7 @@
         },
         {
           "path": "tests/reference/test_provenance.py",
-          "sha256": "cb7dac1a0329fdaef8c2dec3ba536686c2a40fd1aa57f4228c820dc8c5dee03c"
+          "sha256": "59e24b3479db8bd899a8e0a5e9b2f7eb730f3366f9e9155ef21df3d93a5e2638"
         },
         {
           "path": "tests/reference/test_release_integrity.py",
@@ -576,7 +576,7 @@
       "evidence": [
         {
           "path": "README.md",
-          "sha256": "e3e853daebdefda14ec833e3075f9dfe4a1d497cc061239b93b59c91f098e936"
+          "sha256": "900d78cd0ec95020be050687b9c3f9d183b56bfcc5c78e997d84c31a7acc6801"
         },
         {
           "path": "artifacts/star-response-benchmark-v1.json",
@@ -610,14 +610,14 @@
     },
     "status": "open"
   },
-  "generated_at": "2026-12-27T23:11:17Z",
+  "generated_at": "2026-12-27T23:25:05Z",
   "methodology": {
     "decision_authority": "human research lead",
     "process": "human-directed, AI-assisted mathematical research",
     "record_ceiling": "Repository-local methodology record; not personal identity evidence, institutional independence, or external attestation."
   },
   "original_program": {
-    "authorship_binding": "The optional deep-history replay compares the sole README attribution with the recorded Git author and committer.",
+    "authorship_binding": "The README credits the project. Optional local replay checks the original Git author and committer against the historical record.",
     "earliest_snapshot": "b1cf28675be5fc5720d90f0d14b7c3799d32791c",
     "originator_reference": "README.md#rnt-light",
     "provenance_ceiling": "Earliest examined repository snapshot; not proof of public disclosure, priority, or novelty.",
