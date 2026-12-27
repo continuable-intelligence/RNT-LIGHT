@@ -30,7 +30,7 @@ TECHNICAL = ROOT / "docs" / "TECHNICAL_VALIDATION.md"
 PROVENANCE_NOTE = ROOT / "docs" / "PROVENANCE.md"
 PRIOR_ART = ROOT / "docs" / "PRIOR_ART.md"
 EXPECTED_PRIOR_ART_SHA256 = (
-    "efa6a3e5536aa118a066d13f38a715c2a35a86b84bb4dc0f6616dc41f023950a"
+    "4a9a493f5e000f2b61b1cd6dca6c80fb5b930c99d1e19205b980c33ce989feb6"
 )
 FRONTIER = ROOT / "docs" / "RESEARCH_PROGRAM.md"
 EXAMPLES = ROOT / "docs" / "READMEExamples.lean"
@@ -38,6 +38,7 @@ WORKFLOW = ROOT / ".github" / "workflows" / "lean.yml"
 OBSERVATION = ROOT / "artifacts" / "response-jet-observation-v1.json"
 STAR_OBSERVATION = ROOT / "artifacts" / "star-response-benchmark-v1.json"
 AXIOM_GUARDS = ROOT / "RNTTest" / "V2" / "Axioms.lean"
+PROVENANCE_MANIFEST = ROOT / "artifacts" / "provenance-manifest-v2.json"
 
 EXPECTED_PRIOR_ART_SOURCES = (
     (
@@ -59,7 +60,7 @@ EXPECTED_PRIOR_ART_SOURCES = (
         "2010",
     ),
     (
-        "W. Godsil and W. Martin",
+        "C. Godsil and W. Martin",
         "Quotients of association schemes",
         "https://doi.org/10.1016/0097-3165%2895%2990050-0",
         "1995",
@@ -164,8 +165,8 @@ EXPECTED_CLAIM_LEDGER = (
         "**Machine-checked**",
     ),
     (
-        "Named star equilibrium and dense/occupation coefficient equality for every finite n",
-        "`starBaseMatrix_posDef`, `starSolve_spec`, `StarResponse.liftedStarMatrix_solution_unique`, `StarResponse.denseStarCompliance_eq_starCompliance`, `StarResponse.invariantStarCompliance_eq_starOccupationEvaluator`",
+        "Named star equilibrium, permutation equivariance, uniqueness, and dense/occupation coefficient equality for every finite n",
+        "`starBaseMatrix_posDef`, `starSolve_spec`, `StarResponse.liftedStarMatrix_solution_unique`, `StarResponse.liftedStarApply_equivariant`, `StarResponse.liftedStarLoad_fixed`, `StarResponse.liftedStarSolution_fixed`, `StarResponse.denseStarCompliance_eq_starCompliance`, `StarResponse.invariantStarCompliance_eq_starOccupationEvaluator`",
         "**Machine-checked**",
     ),
     (
@@ -210,7 +211,7 @@ EXPECTED_CLAIM_LEDGER = (
     ),
 )
 HERO = "Prove the symmetry. Remove the redundant computation."
-BADGE_TARGET = "https://github.com/alvovich/RNT-LIGHT/actions/workflows/lean.yml"
+BADGE_TARGET = "https://github.com/continuable-intelligence/RNT-LIGHT/actions/workflows/lean.yml"
 BADGE_IMAGE = f"{BADGE_TARGET}/badge.svg"
 REPRODUCTION_COMMAND = ".venv/bin/python scripts/reproduce.py"
 DOI = "https://doi.org/10.2514/6.2011-886"
@@ -1926,7 +1927,10 @@ def validate_star_observation_artifact(
         f"and relative disagreements are `{max_pairwise_absolute}` and "
         f"`{max_pairwise_relative}`; worst relative error against the exact oracle is "
         f"`{max_exact_relative}`; and the smallest named channel magnitude is "
-        f"`{minimum_named_text}`."
+        f"`{minimum_named_text}`. The two independent `Fraction` paths cover `n = 0..5`; "
+        "the `n = 6..11` comparisons use the exact rational closed-form radial "
+        "coefficient function, which is checked against both oracle paths on `n = 0..5` "
+        "and linked to the Lean theorem `closedRadialTensor_eq_starCompliance` for all `n`."
     )
     require(
         paragraph_with_prefix(
