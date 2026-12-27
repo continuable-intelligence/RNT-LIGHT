@@ -21,7 +21,7 @@
       "id": "canonical-rnt-facade",
       "status": "Executable validation",
       "theorem_anchors": [],
-      "validation_command": "lake build check_all"
+      "validation_command": "lake build check_all && lake build RNTTest"
     },
     {
       "axiom_guards": [
@@ -165,7 +165,7 @@
           "source": "RNT/V2/Algebra/Occupation.lean"
         }
       ],
-      "validation_command": "lake build check_all"
+      "validation_command": "lake build check_all && lake build RNTTest"
     },
     {
       "axiom_guards": [
@@ -262,7 +262,7 @@
           "source": "RNT/V2/Physics/StarCompliance.lean"
         }
       ],
-      "validation_command": "lake build check_all"
+      "validation_command": "lake build check_all && lake build RNTTest"
     },
     {
       "axiom_guards": [
@@ -347,7 +347,34 @@
           "source": "RNT/V2/Algebra/DimensionGrowth.lean"
         }
       ],
-      "validation_command": "lake build check_all"
+      "validation_command": "lake build check_all && lake build RNTTest"
+    },
+    {
+      "axiom_guards": [],
+      "ceiling": "These numerical checks cover the specified input and tolerances. They establish no general accuracy or performance bound.",
+      "claim": "On the fixed 64-site tridiagonal system, the response calculation passes the tangent, finite-difference, Richardson, and negative-control checks.",
+      "evidence": [
+        {
+          "path": "artifacts/response-jet-observation-v1.json",
+          "sha256": "285c33f9c51c133bf2967a20b38ff74bbc947dc572babd976bd2f3da45b78e81"
+        },
+        {
+          "path": "benchmarks/response_jet_reference.py",
+          "sha256": "05677f3d2cc680622abd3480a1f4cf27d1e58112a2284ab334502f26ea19613e"
+        },
+        {
+          "path": "benchmarks/schema/response-jet-benchmark-v1.schema.json",
+          "sha256": "ac306ebdeb779854da3a14b0b9a9f65423d668410e852cdc3a6c8db8101d6d0e"
+        },
+        {
+          "path": "tests/reference/test_response_jet.py",
+          "sha256": "d5ba1bb497cef15b2b9a71a0a8f896467b5d9368611983251c0312984a7bad8a"
+        }
+      ],
+      "id": "response-jet-executable",
+      "status": "Executable validation",
+      "theorem_anchors": [],
+      "validation_command": ".venv/bin/python -m unittest discover -s tests/reference -p test_response_jet.py"
     },
     {
       "axiom_guards": [],
@@ -411,15 +438,15 @@
         },
         {
           "path": "README.md",
-          "sha256": "91f231d9aad584d40a79429d9fa4185d2f3a9f0db18ded28d73150e8b509e1f5"
+          "sha256": "9decd31d54c66036587188ee75b8783c10f6f88fcbc997cc9d204ce42baefdce"
         },
         {
           "path": "docs/PRIOR_ART.md",
-          "sha256": "efa6a3e5536aa118a066d13f38a715c2a35a86b84bb4dc0f6616dc41f023950a"
+          "sha256": "4a9a493f5e000f2b61b1cd6dca6c80fb5b930c99d1e19205b980c33ce989feb6"
         },
         {
           "path": "docs/PROVENANCE.md",
-          "sha256": "5365503fda04d4df68a2e0919644f662224553d229f707a16c0731933eeb108b"
+          "sha256": "21db5a79d5299cba53581935138f2f0584e4540c0fa2dad3f45994cb18cda59c"
         },
         {
           "path": "docs/RESEARCH_PROGRAM.md",
@@ -427,7 +454,7 @@
         },
         {
           "path": "docs/TECHNICAL_VALIDATION.md",
-          "sha256": "03cba49d078c092b0abf7ada9e3ac84a57c629fc1aef2b71bdde8b11f8fa16c5"
+          "sha256": "4ad877adfed393b89692ea13d1ddc2105cb0b2fd5176f6b06634b11efadf9398"
         },
         {
           "path": "lake-manifest.json",
@@ -459,7 +486,7 @@
         },
         {
           "path": "scripts/check_docs.py",
-          "sha256": "0f8bfbc0e8ec44d41ed668671c724263658fdf171cb05df2a345760ab62d0a91"
+          "sha256": "f910b11b2ab54d5dbf337d99977d1f563b6e9f60260e3c07a7b523cb1f294e48"
         },
         {
           "path": "scripts/check_lean_surface.py",
@@ -467,7 +494,7 @@
         },
         {
           "path": "scripts/check_provenance.py",
-          "sha256": "7ddba4447b75e1a0e143c0fe60ffa1879f752be35047e23d95cea310cffa0894"
+          "sha256": "ec540533f84e9be08caea9b332a88ddfbac3eca24e7b851de460f949e0e0d236"
         },
         {
           "path": "scripts/check_static_analysis.py",
@@ -483,7 +510,7 @@
         },
         {
           "path": "tests/reference/test_docs_claims.py",
-          "sha256": "274f960951bdffc111fea2df069aa0fed23ec528e680a72370d9fd5bad0aa793"
+          "sha256": "212d821e8d6ea40c1fe375645edde5911b572ad67f0a0cbdfce994740f2d739e"
         },
         {
           "path": "tests/reference/test_provenance.py",
@@ -510,7 +537,7 @@
       "evidence": [
         {
           "path": "docs/PRIOR_ART.md",
-          "sha256": "efa6a3e5536aa118a066d13f38a715c2a35a86b84bb4dc0f6616dc41f023950a"
+          "sha256": "4a9a493f5e000f2b61b1cd6dca6c80fb5b930c99d1e19205b980c33ce989feb6"
         }
       ],
       "id": "operator-specific-novelty",
@@ -525,7 +552,7 @@
       "evidence": [
         {
           "path": "README.md",
-          "sha256": "91f231d9aad584d40a79429d9fa4185d2f3a9f0db18ded28d73150e8b509e1f5"
+          "sha256": "9decd31d54c66036587188ee75b8783c10f6f88fcbc997cc9d204ce42baefdce"
         },
         {
           "path": "artifacts/star-response-benchmark-v1.json",
@@ -533,7 +560,7 @@
         },
         {
           "path": "docs/TECHNICAL_VALIDATION.md",
-          "sha256": "03cba49d078c092b0abf7ada9e3ac84a57c629fc1aef2b71bdde8b11f8fa16c5"
+          "sha256": "4ad877adfed393b89692ea13d1ddc2105cb0b2fd5176f6b06634b11efadf9398"
         }
       ],
       "id": "runtime-10000x",
@@ -555,11 +582,11 @@
       "result": "scoped_no_full_conjunction_identified",
       "searched_through": "2026-09-02",
       "source": "docs/PRIOR_ART.md",
-      "source_sha256": "efa6a3e5536aa118a066d13f38a715c2a35a86b84bb4dc0f6616dc41f023950a"
+      "source_sha256": "4a9a493f5e000f2b61b1cd6dca6c80fb5b930c99d1e19205b980c33ce989feb6"
     },
     "status": "open"
   },
-  "generated_at": "2026-09-02T19:24:00Z",
+  "generated_at": "2026-12-27T22:04:40Z",
   "methodology": {
     "decision_authority": "human research lead",
     "process": "human-directed, AI-assisted mathematical research",

@@ -336,8 +336,13 @@ with the Lean rational oracle. Across the binary64 sweep `n = 4..11`, the
 worst independent recurrence residual is
 `1.3877787807814457e-17`; worst pairwise absolute and relative disagreements
 are `3.469446951953614e-18` and `1.7335266215106045e-13`; worst relative error
-against the exact oracle is `1.6659592014273654e-13`; and the smallest named
-channel magnitude is `4.551661356395085e-4`. The two independent `Fraction` paths cover `n = 0..5`; the `n = 6..11` comparisons use the exact rational closed-form radial coefficient function, which is checked against both oracle paths on `n = 0..5` and linked to the Lean theorem `closedRadialTensor_eq_starCompliance` for all `n`.
+against the reference is `1.6659592014273654e-13`. The smallest named
+channel magnitude is `4.551661356395085e-4`. Throughout `n = 4..11`, the
+reference is the exact rational radial formula rounded to binary64 by
+`float(radial_closed(...))`. Both independent `Fraction` calculations check
+the formula on `n = 0..5`. For `n = 6..11`, the comparison uses the formula
+alone. The Lean theorem `closedRadialTensor_eq_starCompliance` establishes
+the underlying identity for every finite `n`.
 
 ### Recorded timing observation
 
@@ -371,9 +376,9 @@ observational and is never a correctness or CI threshold.
 
 The artifact rejects a missing quadratic inverse term, a missing recurrence
 factor, omitted orbit multiplicity, and an asymmetric non-exchangeable input.
-Its wrong-permutation-orientation entry is an orientation-helper canary (a
-literal word comparison and a `permute_word` check), not an evaluator-level
-negative control. It also checks that a two-factor global cube
+The wrong-permutation-orientation check compares literal words and tests
+`permute_word`. It covers the helper only. It does not test how the evaluators
+apply permutations. The artifact also checks that a two-factor global cube
 is nonzero, distinguishes a common orbit coefficient from an orbit total, and
 handles the zero-leaf base case.
 
@@ -412,7 +417,7 @@ The decimal observations above were captured with implementation `CPython`,
 version `3.14.2`, and exact platform identifier
 `macOS-26.6.2-arm64-arm-64bit-Mach-O`. The captured unsigned canonical-payload
 SHA-256 is
-`6b27af310959d213a031c3dfadfb92eb59a6b7fb9a270eb1e32ec77430d17156`.
+`889456e3e4730ae0e0d5944d5a1034087ab6f1b6f918a0e77063ddf3bea9943f`.
 Those four values are fixed independently in the documentation checker; the
 artifact cannot weaken verification by relabelling its own runtime.
 

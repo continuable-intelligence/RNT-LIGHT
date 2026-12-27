@@ -196,6 +196,7 @@ EXPECTED_CLAIM_STATUSES = {
     "permutation-occupation-algebra": "Machine-checked",
     "equivariant-star-compliance": "Machine-checked",
     "star-radial-center-compliance": "Machine-checked",
+    "response-jet-executable": "Executable validation",
     "star-response-executable": "Executable validation",
     "release-evidence-contract": "Executable validation",
     "operator-specific-novelty": "Research frontier",
@@ -204,7 +205,7 @@ EXPECTED_CLAIM_STATUSES = {
 EXPECTED_CLAIM_CONTENT = {
     "canonical-rnt-facade": (
         "The canonical import RNT exposes the verified public surface without a legacy compatibility layer.",
-        "lake build check_all",
+        "lake build check_all && lake build RNTTest",
         "This checks the canonical import and public declaration surface; it is not a mathematical novelty claim.",
     ),
     "response-algebra-calculus": (
@@ -214,18 +215,23 @@ EXPECTED_CLAIM_CONTENT = {
     ),
     "permutation-occupation-algebra": (
         "For the B4 response carrier, Lean verifies the tensor dimension, permutation-invariant occupation coordinates, transported multiplication, and binary-sector complement pairing.",
-        "lake build check_all",
+        "lake build check_all && lake build RNTTest",
         "The theorem concerns the declared B4 carrier and its permutation invariants; it does not establish a universal compression theorem.",
     ),
     "equivariant-star-compliance": (
         "Lean verifies the named star equilibrium, permutation equivariance, uniqueness, and dense-to-occupation center-compliance equality for every finite leaf count.",
-        "lake build check_all",
+        "lake build check_all && lake build RNTTest",
         "The theorem is specific to the named exchangeable star and center-compliance observable.",
     ),
     "star-radial-center-compliance": (
         "For the named star observable, Lean verifies factorization through active and mixed counts, the exact three-level coordinate ledger, and unbounded coordinate-count ratios.",
-        "lake build check_all",
+        "lake build check_all && lake build RNTTest",
         "This is an observable-specific sufficient-coordinate theorem, not full-operator reduction, minimality, or an all-n timing law.",
+    ),
+    "response-jet-executable": (
+        "On the fixed 64-site tridiagonal system, the response calculation passes the tangent, finite-difference, Richardson, and negative-control checks.",
+        ".venv/bin/python -m unittest discover -s tests/reference -p test_response_jet.py",
+        "These numerical checks cover the specified input and tolerances. They establish no general accuracy or performance bound.",
     ),
     "star-response-executable": (
         "Four separately coded evaluators agree under the versioned binary64 contract, exact rational oracles cover small cases, and the artifact retains both positive and negative comparator results.",
@@ -440,6 +446,12 @@ EXPECTED_EVIDENCE_PATHS = {
         "RNT/V2/Physics/StarRadialQuotient.lean",
         "RNTTest/PublicSurface.lean",
         "RNTTest/V2/Axioms.lean",
+    },
+    "response-jet-executable": {
+        "artifacts/response-jet-observation-v1.json",
+        "benchmarks/response_jet_reference.py",
+        "benchmarks/schema/response-jet-benchmark-v1.schema.json",
+        "tests/reference/test_response_jet.py",
     },
     "star-response-executable": {
         "artifacts/star-response-benchmark-v1.json",

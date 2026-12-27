@@ -129,7 +129,7 @@ CAPTURED_RUNTIME = {
     "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
 }
 CAPTURED_CANONICAL_PAYLOAD_SHA256 = (
-    "6b27af310959d213a031c3dfadfb92eb59a6b7fb9a270eb1e32ec77430d17156"
+    "889456e3e4730ae0e0d5944d5a1034087ab6f1b6f918a0e77063ddf3bea9943f"
 )
 STAR_OBSERVATION_SHA256 = (
     "0dca9f06933e0e54948e00d3bc6ebc94f69366eba3cb8dcc190200c562e8f5e4"
@@ -211,7 +211,9 @@ EXPECTED_CLAIM_LEDGER = (
     ),
 )
 HERO = "Prove the symmetry. Remove the redundant computation."
-BADGE_TARGET = "https://github.com/continuable-intelligence/RNT-LIGHT/actions/workflows/lean.yml"
+BADGE_TARGET = (
+    "https://github.com/continuable-intelligence/RNT-LIGHT/actions/workflows/lean.yml"
+)
 BADGE_IMAGE = f"{BADGE_TARGET}/badge.svg"
 REPRODUCTION_COMMAND = ".venv/bin/python scripts/reproduce.py"
 DOI = "https://doi.org/10.2514/6.2011-886"
@@ -286,6 +288,52 @@ def fenced_blocks(text: str, language: str) -> list[str]:
     return re.findall(rf"```{re.escape(language)}\n(.*?)```", text, flags=re.DOTALL)
 
 
+# The radial factorization and its asymptotic corollaries share one claim.
+LEDGER_CLAIM_IDS = (
+    "response-algebra-calculus",
+    "permutation-occupation-algebra",
+    "equivariant-star-compliance",
+    "star-radial-center-compliance",
+    "star-radial-center-compliance",
+    "response-jet-executable",
+    "star-response-executable",
+    "release-evidence-contract",
+)
+
+
+def validate_ledger_bindings(rows: Sequence[tuple[str, ...]]) -> None:
+    manifest = json.loads(PROVENANCE_MANIFEST.read_text(encoding="utf-8"))
+    claims = {claim["id"]: claim for claim in manifest["claims"]}
+    bound_rows = [row for row in rows if row[2] != "**Research frontier**"]
+    require(len(bound_rows) == len(LEDGER_CLAIM_IDS), "unmapped README evidence row")
+    expected: dict[str, set[str]] = {}
+    for claim_id, (_, evidence, status) in zip(
+        LEDGER_CLAIM_IDS, bound_rows, strict=True
+    ):
+        claim = claims.get(claim_id)
+        require(
+            claim is not None and status == f"**{claim['status']}**",
+            f"missing or misclassified manifest claim: {claim_id}",
+        )
+        if status == "**Machine-checked**":
+            names = re.findall(r"`([^`]+)`", evidence)
+            expected.setdefault(claim_id, set()).update(f"RNT.{name}" for name in names)
+    actual = {
+        key: {anchor["public"] for anchor in claim["theorem_anchors"]}
+        for key, claim in claims.items()
+        if claim["status"] == "Machine-checked"
+    }
+    require(
+        set(actual) == set(expected), "README and manifest machine claim sets differ"
+    )
+    for key, names in expected.items():
+        require(
+            actual[key] == names,
+            f"README and manifest declarations differ for {key}: "
+            f"{sorted(actual[key] ^ names)}",
+        )
+
+
 def validate_claim_ledger(readme: str) -> None:
     match = re.search(
         r"<!-- CLAIM_LEDGER_START -->\n(.*?)<!-- CLAIM_LEDGER_END -->",
@@ -327,6 +375,7 @@ def validate_claim_ledger(readme: str) -> None:
         )
     }
     require(used == STATUSES, "claim ledger must use all three evidence classes")
+    validate_ledger_bindings(parsed_claims)
 
 
 def machine_checked_ledger_declarations(readme: str) -> set[str]:
@@ -1925,12 +1974,14 @@ def validate_star_observation_artifact(
         "compared with the Lean rational oracle. Across the binary64 sweep `n = 4..11`, the "
         f"worst independent recurrence residual is `{max_residual}`; worst pairwise absolute "
         f"and relative disagreements are `{max_pairwise_absolute}` and "
-        f"`{max_pairwise_relative}`; worst relative error against the exact oracle is "
-        f"`{max_exact_relative}`; and the smallest named channel magnitude is "
-        f"`{minimum_named_text}`. The two independent `Fraction` paths cover `n = 0..5`; "
-        "the `n = 6..11` comparisons use the exact rational closed-form radial "
-        "coefficient function, which is checked against both oracle paths on `n = 0..5` "
-        "and linked to the Lean theorem `closedRadialTensor_eq_starCompliance` for all `n`."
+        f"`{max_pairwise_relative}`; worst relative error against the reference is "
+        f"`{max_exact_relative}`. The smallest named channel magnitude is "
+        f"`{minimum_named_text}`. Throughout `n = 4..11`, the reference is the exact rational "
+        "radial formula rounded to binary64 by `float(radial_closed(...))`. Both independent "
+        "`Fraction` calculations check the formula on `n = 0..5`. For `n = 6..11`, the "
+        "comparison uses the formula alone. The Lean theorem "
+        "`closedRadialTensor_eq_starCompliance` establishes the underlying identity "
+        "for every finite `n`."
     )
     require(
         paragraph_with_prefix(
@@ -2002,6 +2053,16 @@ def validate_star_observation_artifact(
         )
         == ratio_expected,
         "Technical star timing paragraph drifted",
+    )
+
+    require(
+        "The wrong-permutation-orientation check compares literal words and tests "
+        "`permute_word`. It covers the helper only. It does not test how the evaluators "
+        "apply permutations."
+        in paragraph_with_prefix(
+            section, "The artifact rejects", "Permutation control"
+        ),
+        "Technical permutation control scope drifted",
     )
 
     source_count_words = {10: "ten"}
@@ -2306,6 +2367,11 @@ def validate_response_example(readme: str) -> None:
 
 def validate_required_content(readme: str) -> None:
     validate_response_example(readme)
+    require(
+        "verifies the generated statistics"
+        in " ".join(re.sub(r"<!--.*?-->", "", readme, flags=re.DOTALL).split()),
+        "README must describe verification of the generated statistics",
+    )
     require(HERO in readme, "README hero is missing")
     require("G-GNG+GNGNG" in readme, "README omits the quadratic inverse term")
     require(
