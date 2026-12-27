@@ -15,21 +15,19 @@ queries, through the stated search date.”
 For the explicitly defined exchangeable edge/ground-perturbed star with unit
 center load over
 
-\[
+$$
 B_4=\mathbb C[x,y]/(x^2,y^2),
-\]
+$$
 
 the claim under review is the conjunction that:
 
-1. the dense tensor carrier has dimension \(4^n\);
+1. the dense tensor carrier has dimension $4^n$;
 2. its factor-permutation invariant carrier has occupation dimension
-   \(\binom{n+3}{3}\);
+   $\binom{n+3}{3}$;
 3. the coefficients of the named **center-compliance observable** factor
    through the two integers
-   \[
-   0\leq \mathrm{mixed}\leq \mathrm{active}\leq n,
-   \]
-   giving \(\binom{n+2}{2}\) radial values;
+   $0\leq \mathrm{mixed}\leq \mathrm{active}\leq n$,
+   giving $\binom{n+2}{2}$ radial values;
 4. the Schur-center multiplication recurrence closes on those two indices;
 5. the physical center compliance, the occupation evaluator, and the radial
    evaluator are connected by Lean-checked coefficientwise theorems; and
@@ -38,19 +36,19 @@ the claim under review is the conjunction that:
 
 The notation
 
-\[
-4^n\;\longrightarrow\;\binom{n+3}{3}\;\longrightarrow\;\binom{n+2}{2}
-\]
+$$
+4^n \longrightarrow \binom{n+3}{3} \longrightarrow \binom{n+2}{2}
+$$
 
 is a dimension and observable-factorization ledger. It is **not** a claim that
 the full dense carrier, the full lifted operator, or the full equilibrium is
-linearly equivalent to a \(\binom{n+2}{2}\)-dimensional space.
+linearly equivalent to a $\binom{n+2}{2}$-dimensional space.
 
-At \(n=11\), the corresponding counts are
+At $n=11$, the corresponding counts are
 
-\[
-4{,}194{,}304\;\longrightarrow\;364\;\longrightarrow\;78.
-\]
+$$
+4{,}194{,}304 \longrightarrow 364 \longrightarrow 78.
+$$
 
 The number 78 is not claimed to be minimal.
 
@@ -58,10 +56,10 @@ The number 78 is not claimed to be minimal.
 
 | Ingredient | Prior-art status | RNT-LIGHT-specific content |
 |---|---|---|
-| Hyper-dual arithmetic and exact first/mixed-second derivative propagation | Established | Use of the particular \(B_4\) response algebra inside the named star construction |
+| Hyper-dual arithmetic and exact first/mixed-second derivative propagation | Established | Use of the particular $B_4$ response algebra inside the named star construction |
 | Symmetric tensors, multisymmetric invariants, orbit sums, and occupation counts | Classical/established | Lean bridge from the concrete star compliance to the chosen occupation coordinates |
-| \(\binom{n+d-1}{d-1}\) stars-and-bars count | Classical | Its use in the exact dimension ledger for the named four-state response carrier |
-| Fixed algebras under factor permutations and local category fusion | Established in generalized Hamming/association-scheme settings | Nilpotent \(B_4\) Schur-center inverse rather than a semisimple Bose–Mesner algebra |
+| $\binom{n+d-1}{d-1}$ stars-and-bars count | Classical | Its use in the exact dimension ledger for the named four-state response carrier |
+| Fixed algebras under factor permutations and local category fusion | Established in generalized Hamming/association-scheme settings | Nilpotent $B_4$ Schur-center inverse rather than a semisimple Bose–Mesner algebra |
 | Triangular bivariate recurrence closure | Established in bivariate association schemes | The concrete `(active,mixed)` coefficients of the named center compliance |
 | Invariant-solution descent for an injective equivariant system | Standard linear representation theory | Instantiation for the declared star matrix and invariant center load |
 | Row-equitable quotient/intertwining | Standard equitable-partition/lumpability principle | Exact recurrence and observable bridge for the declared statistic |
@@ -77,9 +75,9 @@ No novelty claim is assigned to any ingredient in the middle column.
 |---|---|---|---|
 | F. Vaccarino, [*The ring of multisymmetric functions*](https://doi.org/10.5802/aif.2111), 2005 | Multisymmetric orbit-sum structure and multiplication | Permutation invariants and occupation-like indexing | No star operator, Schur compliance, two-index radial factorization, or formal/executable conjunction |
 | D. Rydh, [*A minimal set of generators for the ring of multisymmetric functions*](https://doi.org/10.5802/aif.2312), 2007 | Minimal algebra generators for multisymmetric functions | Symmetric tensor invariants | “Minimal generators” is not minimal sufficient output coordinates; it does not establish 78-state minimality |
-| C. Godsil, [*Generalized Hamming schemes*](https://arxiv.org/abs/1011.1044), 2010 | Theorem 3.1/Corollary 3.2 fixed algebras, Equation 4.1 occupation counts, and the \(D_4\to C_4\) category fusion | Closest structural analogue to permutation occupation and four-to-three local-category fusion | Semisimple association schemes, not the nilpotent \(B_4\) star Schur inverse or physical center compliance |
+| C. Godsil, [*Generalized Hamming schemes*](https://arxiv.org/abs/1011.1044), 2010 | Theorem 3.1/Corollary 3.2 fixed algebras, Equation 4.1 occupation counts, and the $D_4\to C_4$ category fusion | Closest structural analogue to permutation occupation and four-to-three local-category fusion | Semisimple association schemes, not the nilpotent $B_4$ star Schur inverse or physical center compliance |
 | C. Godsil and W. Martin, [*Quotients of association schemes*](https://doi.org/10.1016/0097-3165%2895%2990050-0), 1995 | Equitable partitions and quotients for matrix algebras | Exact matrix/quotient intertwining | No RNT response algebra or star-specific radial statistic |
-| P.-A. Bernard et al., [*Bivariate P-polynomial association schemes*](https://doi.org/10.5802/alco.344), 2024 | Triangular bivariate symmetrization and recurrence closure, especially Equations 35–39 | Closest published recurrence architecture to a \(\binom{n+2}{2}\) two-index carrier | Different semisimple algebra, intersection parameters, and observable |
+| P.-A. Bernard et al., [*Bivariate P-polynomial association schemes*](https://doi.org/10.5802/alco.344), 2024 | Triangular bivariate symmetrization and recurrence closure, especially Equations 35–39 | Closest published recurrence architecture to a $\binom{n+2}{2}$ two-index carrier | Different semisimple algebra, intersection parameters, and observable |
 | P. Buchholz, [*Exact and ordinary lumpability in finite Markov chains*](https://doi.org/10.2307/3215235), 1994 | Distinguishes exact, ordinary, and near lumpability | Terminology and aggregation boundary | The RNT theorem is a row-equitable matrix identity, not a claim to Buchholz’s “exact lumpability” |
 | F. Dörfler and F. Bullo, [*Kron Reduction of Graphs with Applications to Electrical Networks*](https://arxiv.org/abs/1102.2950), 2011/2013 | Network elimination by Schur complement | Physical/network reduction mechanism | No hyper-dual occupation or `(active,mixed)` closure |
 | J. Fike and J. Alonso, [*The Development of Hyper-Dual Numbers for Exact Second-Derivative Calculations*](https://doi.org/10.2514/6.2011-886), 2011 | Hyper-dual automatic differentiation | The local nilpotent arithmetic | No tensor-invariant or star-compliance theorem |
@@ -120,7 +118,7 @@ evidence that no patent or publication exists.
   line of work; Rydh cites Vaccarino and states that characteristic-zero
   minimal generators were already classical.
 - Godsil attributes generalized Hamming extensions to Delsarte and says the
-  symmetrized \(\mathbb Z_4\) identity is probably best attributed to Klemm.
+  symmetrized $\mathbb Z_4$ identity is probably best attributed to Klemm.
 - Bernard et al. continue the established association-scheme and Delsarte
   lineage rather than introducing occupation symmetrization from nothing.
 - The Terwilliger/Hamming literature contains symmetric-tensor and block
@@ -150,7 +148,7 @@ remain open.
 
 ## Theorem-to-artifact binding
 
-The all-\(n\) mathematical claim is bound to Lean, principally through:
+The Lean proof for every finite $n$ uses the following declarations.
 
 - `starResponse_carrier_dimensions`;
 - `invariantStarCompliance_eq_radialLift`;
@@ -166,8 +164,8 @@ The all-\(n\) mathematical claim is bound to Lean, principally through:
 
 The versioned executable artifact is a finite observation: it covers the declared
 finite `n` range and materializes the common occupation-ordered output. It does
-not establish the all-\(n\) theorem, radial minimality, full-operator reduction,
-or an all-\(n\) runtime or memory law.
+not establish the theorem for all $n$, radial minimality, full-operator reduction,
+or a runtime or memory law for all $n$.
 
 The local `x/y` flip fixes the Schur-center perturbation and radial center
 compliance. It does not fix the full lifted physical matrix or the full lifted
@@ -208,17 +206,17 @@ presently supportable wording is:
 
 > For one explicitly defined exchangeable edge/ground-perturbed star with unit
 > center load, RNT-LIGHT machine-checks in Lean that the exact
-> \(B_4^{\otimes n}\) center-compliance coefficient function factors through
+> $B_4^{\otimes n}$ center-compliance coefficient function factors through
 > two integer counts, `(active,mixed)`. Its exact coordinate ledger is
-> \(4^n\), \(\binom{n+3}{3}\), and \(\binom{n+2}{2}\); at \(n=11\) these
+> $4^n$, $\binom{n+3}{3}$, and $\binom{n+2}{2}$; at $n=11$ these
 > counts are 4,194,304, 364, and 78. The corresponding coordinate-count ratios
-> are unbounded with \(n\).
+> are unbounded with $n$.
 
 It must be accompanied by:
 
 > This is a model- and observable-specific exact coordinate theorem. It is not
 > a 78-dimensional reduction of the full lifted operator or full equilibrium,
-> not a minimality theorem, not a universal star-network theorem, and not an
-> all-\(n\) wall-time, memory, or acceleration claim. A scoped search dated
+> not a minimality theorem, not a universal star-network theorem, and makes no
+> wall-time, memory, or acceleration claim for all $n$. A scoped search dated
 > 2026-09-02 did not identify the full named-star/Lean/executable conjunction;
 > novelty, priority, patentability, and freedom to operate remain open.

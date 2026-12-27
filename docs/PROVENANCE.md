@@ -10,8 +10,9 @@ The earliest examined snapshot of the original RNT repository is commit
 `b1cf28675be5fc5720d90f0d14b7c3799d32791c`, recorded by Git at
 `2025-05-21T14:51:10-07:00`. Its source already contains a nilpotent local
 algebra, tensor powers, an `n + 1` sector ansatz with binomial weights, lattice,
-flow, action, cascade, and synthesis. The single public originator attribution is
-kept in the opening lines of the project README.
+flow, action, cascade, and synthesis. The README and citation record use
+the collective name SOTA PROJECT. The historical Git records retain their
+original authorship metadata.
 
 The 2025 local algebra has eight basis coordinates, including the top monomial
 `eps1 eps2 theta`. The certified `A7` is a later quotient in which that monomial
@@ -21,7 +22,7 @@ These carriers are related, but they are not identical.
 This Git record establishes repository chronology. It does not by itself prove
 public disclosure, priority, patentability, or mathematical novelty. When a
 local clone of the original repository is available, its recorded root, tree,
-timestamps, authorship match, and source blobs can be replayed explicitly:
+timestamp, author and committer, and source blobs can be checked locally.
 
 ```bash
 .venv/bin/python scripts/reproduce.py --original-rnt '/absolute/path/to/RNT'
@@ -83,7 +84,7 @@ On the recorded Apple M5 Max run, the generic occupation evaluator's paired dens
 For the explicitly defined exchangeable edge/ground-perturbed star with unit
 center load over `B4`, Lean proves that the named center-compliance coefficient
 function factors through `(active,mixed)`. The exact coordinate ledger is
-\(4^n\), \(\binom{n+3}{3}\), and \(\binom{n+2}{2}\); at `n = 11` the counts
+$4^n$, $\binom{n+3}{3}$, and $\binom{n+2}{2}$; at `n = 11` the counts
 are 4,194,304, 364, and 78. Lean also proves that all three corresponding
 coordinate-count ratios are unbounded in `n`.
 
@@ -126,6 +127,6 @@ identity-free ledger of anonymous verification workstreams, falsifiable claims,
 theorem and artifact anchors, source hashes, and open external-review gates. It
 contains no private prompts, hidden reasoning, task paths, or fabricated
 identities. [`check_provenance.py`](../scripts/check_provenance.py) validates the
-ledger and the single-attribution rule. The `generated_at` timestamp records the most
+ledger and the collective attribution. The `generated_at` timestamp records the most
 recent generation or refresh of the evidence bindings. It does not date the
 original research or the recorded benchmark runs.

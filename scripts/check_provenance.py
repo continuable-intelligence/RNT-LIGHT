@@ -23,7 +23,9 @@ PUBLIC_SURFACE = ROOT / "RNTTest" / "PublicSurface.lean"
 AXIOM_REPORT = ROOT / "RNTTest" / "V2" / "Axioms.lean"
 PRIOR_ART = ROOT / "docs" / "PRIOR_ART.md"
 ATTRIBUTION_PREFIX = "**Research program and project direction:** "
-EXPECTED_ATTRIBUTION_SHA256 = (
+PROJECT_CREDIT = "SOTA PROJECT"
+BENCHMARK_REVISION = "2e42383466e7dab1bc3e7435f5fb5dd62fabd6e7"
+HISTORICAL_AUTHOR_SHA256 = (
     "669e5ec20d3f25f65f73dc4e95c9812119b97091ace0f16ba5b445f7373132c4"
 )
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
@@ -464,7 +466,13 @@ EXPECTED_EVIDENCE_PATHS = {
         "tests/reference/test_star_response.py",
     },
     "release-evidence-contract": {
+        ".github/ISSUE_TEMPLATE/mathematics.md",
+        ".github/ISSUE_TEMPLATE/reproduction.md",
+        ".github/PULL_REQUEST_TEMPLATE.md",
         ".github/workflows/lean.yml",
+        "CITATION.cff",
+        "CONTRIBUTING.md",
+        "SECURITY.md",
         ".gitignore",
         "LICENSE",
         "README.md",
@@ -811,8 +819,20 @@ def language_digests(words: list[str]) -> tuple[set[str], set[str]]:
     return singles, compounds
 
 
-def validate_public_language(files: dict[str, str] | None = None) -> str:
-    """Enforce neutral language and one public personal attribution."""
+def historical_author() -> str:
+    """Read the pinned benchmark record locally, without printing personal data."""
+    author = git_output(ROOT, ["show", "-s", "--format=%an", BENCHMARK_REVISION])
+    normalized = unicodedata.normalize("NFKC", author).casefold()
+    require(
+        hashlib.sha256(normalized.encode("utf-8")).hexdigest()
+        == HISTORICAL_AUTHOR_SHA256,
+        "historical attribution drift",
+    )
+    return author
+
+
+def validate_public_language(files: dict[str, str] | None = None) -> None:
+    """Require the collective credit and keep personal metadata out of the files."""
     texts = repository_text_files() if files is None else files
     require(
         texts.get(".gitignore", "").splitlines().count(LOCAL_STATE_IGNORE_RULE) == 1,
@@ -827,25 +847,23 @@ def validate_public_language(files: dict[str, str] | None = None) -> str:
     require(len(lines) == 1, "README must contain exactly one attribution line")
     line_number, line = lines[0]
     require(line_number <= 15, "README attribution is not near the beginning")
-    require(line.endswith("."), "README attribution line lacks final punctuation")
-    originator = line[len(ATTRIBUTION_PREFIX) : -1].strip()
-    normalized_originator = unicodedata.normalize("NFKC", originator).casefold()
     require(
-        hashlib.sha256(normalized_originator.encode("utf-8")).hexdigest()
-        == EXPECTED_ATTRIBUTION_SHA256,
-        "README attribution identity drift",
+        line == f"{ATTRIBUTION_PREFIX}{PROJECT_CREDIT}.", "README project credit drift"
     )
-    originator_parts = ASCII_WORD.findall(normalized_originator)
-    require(len(originator_parts) >= 2, "README attribution lacks a full name")
+    citation = texts.get("CITATION.cff", "")
+    require(
+        f"authors:\n  - name: {PROJECT_CREDIT}\nversion:" in citation,
+        "citation project credit drift",
+    )
+    originator_parts = normalized_language_words(historical_author())
+    require(len(originator_parts) >= 2, "incomplete historical identity")
     for path, text in texts.items():
         scan_text = unicodedata.normalize("NFKC", text)
-        if path == "README.md":
-            scan_text = scan_text.replace(line, "", 1)
-        all_words = normalized_language_words(scan_text)
+        all_words = normalized_language_words(path + "\n" + scan_text)
         for token in all_words:
             require(
                 not any(part in token for part in originator_parts),
-                f"personal attribution must occur once and only in README: {path}",
+                "personal metadata in public files",
             )
         name_prefixes = [part[:4] for part in originator_parts]
         require(
@@ -853,7 +871,7 @@ def validate_public_language(files: dict[str, str] | None = None) -> str:
                 any(word.startswith(prefix) for word in all_words)
                 for prefix in name_prefixes
             ),
-            f"partial personal attribution outside README: {path}",
+            "partial personal metadata in public files",
         )
         for fragment in (path, *scan_text.splitlines()):
             words = normalized_language_words(fragment)
@@ -890,7 +908,6 @@ def validate_public_language(files: dict[str, str] | None = None) -> str:
                 ),
                 f"retired workflow identity in {path}",
             )
-    return originator
 
 
 def mathlib_revision() -> str:
@@ -972,7 +989,7 @@ def validate_original_program(data: dict[str, object]) -> None:
     )
     require(
         original["authorship_binding"]
-        == "The optional deep-history replay compares the sole README attribution with the recorded Git author and committer.",
+        == "The README credits the project. Optional local replay checks the original Git author and committer against the historical record.",
         "authorship binding drift",
     )
     require(
@@ -1298,7 +1315,7 @@ def git_output(repository: pathlib.Path, arguments: Sequence[str]) -> str:
 
 
 def validate_original_history(
-    repository: pathlib.Path, data: dict[str, object], originator: str
+    repository: pathlib.Path, data: dict[str, object]
 ) -> None:
     """Optionally replay the original repository identity and object bindings."""
     require((repository / ".git").exists(), "original RNT path is not a Git repository")
@@ -1318,13 +1335,14 @@ def validate_original_history(
         == original["recorded_at"],
         "original repository timestamp drift",
     )
+    originator = historical_author()
     require(
         git_output(repository, ["show", "-s", "--format=%an", commit]) == originator,
-        "original repository author does not match README attribution",
+        "original repository author does not match historical attribution",
     )
     require(
         git_output(repository, ["show", "-s", "--format=%cn", commit]) == originator,
-        "original repository committer does not match README attribution",
+        "original repository committer does not match historical attribution",
     )
     blobs = as_dict(original["source_blobs"], "original source blobs")
     for relative, expected in blobs.items():
@@ -1344,7 +1362,7 @@ def validate(
     require(README.is_file(), "missing README")
     require(PUBLIC_SURFACE.is_file(), "missing public theorem surface")
     require(AXIOM_REPORT.is_file(), "missing axiom report")
-    originator = validate_public_language(public_files)
+    validate_public_language(public_files)
     data = read_json(manifest_path)
     expect_keys(data, TOP_LEVEL_KEYS, "provenance manifest")
     require(data["schema"] == "rnt-light.provenance.v2", "provenance schema drift")
@@ -1372,7 +1390,7 @@ def validate(
     validate_events(data, workstream_ids, claim_ids, generated.date())
     validate_external_review(data, generated.date())
     if original_rnt is not None:
-        validate_original_history(original_rnt.resolve(), data, originator)
+        validate_original_history(original_rnt.resolve(), data)
 
 
 def parse_args(argv: Sequence[str]) -> argparse.Namespace:

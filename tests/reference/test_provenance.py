@@ -46,6 +46,7 @@ class ProvenanceMutationTests(unittest.TestCase):
     def public_files(self, **extra: str) -> dict[str, str]:
         files = {
             "README.md": CHECKER.README.read_text(encoding="utf-8"),
+            "CITATION.cff": (ROOT / "CITATION.cff").read_text(encoding="utf-8"),
             ".gitignore": (ROOT / ".gitignore").read_text(encoding="utf-8"),
         }
         files.update(extra)
@@ -186,19 +187,43 @@ class ProvenanceMutationTests(unittest.TestCase):
             )
         self.assertIn("exactly one attribution", str(raised.exception))
 
-    def test_attribution_cannot_escape_readme(self) -> None:
-        readme = CHECKER.README.read_text(encoding="utf-8")
-        line = next(
-            item
-            for item in readme.splitlines()
-            if item.startswith(CHECKER.ATTRIBUTION_PREFIX)
-        )
-        originator = line[len(CHECKER.ATTRIBUTION_PREFIX) : -1]
-        with self.assertRaises(CHECKER.ProvenanceError) as raised:
-            CHECKER.validate_public_language(
-                self.public_files(**{"docs/example.md": originator})
-            )
-        self.assertIn("must occur once", str(raised.exception))
+    def test_collective_byline_and_citation_must_agree(self) -> None:
+        for path in ("README.md", "CITATION.cff"):
+            with self.subTest(path=path):
+                files = self.public_files()
+                files[path] = files[path].replace(
+                    CHECKER.PROJECT_CREDIT, "Example Group"
+                )
+                with self.assertRaisesRegex(
+                    CHECKER.ProvenanceError, "project credit drift"
+                ):
+                    CHECKER.validate_public_language(files)
+
+    def test_personal_metadata_is_rejected_in_paths_and_text(self) -> None:
+        with mock.patch.object(
+            CHECKER, "historical_author", return_value="Zybex Quvra"
+        ):
+            CHECKER.validate_public_language(self.public_files())
+            for path, content in (
+                ("docs/example.md", "Zybex Quvra"),
+                ("docs/quvra.md", "Notes"),
+                ("docs/example.md", "Zybex"),
+                ("docs/example.md", "Zybe. Quvr."),
+            ):
+                with self.subTest(path=path, content=content):
+                    with self.assertRaisesRegex(
+                        CHECKER.ProvenanceError, "personal metadata"
+                    ):
+                        CHECKER.validate_public_language(
+                            self.public_files(**{path: content})
+                        )
+
+    def test_historical_author_drift_is_rejected(self) -> None:
+        with mock.patch.object(CHECKER, "git_output", return_value="Changed Author"):
+            with self.assertRaisesRegex(
+                CHECKER.ProvenanceError, "historical attribution drift"
+            ):
+                CHECKER.historical_author()
 
     def test_retired_public_language_is_rejected(self) -> None:
         forbidden = "".join(
@@ -210,14 +235,9 @@ class ProvenanceMutationTests(unittest.TestCase):
             )
         self.assertIn("retired public-language token", str(raised.exception))
 
-    def test_original_history_authorship_uses_readme_attribution(self) -> None:
-        readme = CHECKER.README.read_text(encoding="utf-8")
-        line = next(
-            item
-            for item in readme.splitlines()
-            if item.startswith(CHECKER.ATTRIBUTION_PREFIX)
-        )
-        originator = line[len(CHECKER.ATTRIBUTION_PREFIX) : -1]
+    def test_original_history_authorship_is_independent_of_public_credit(self) -> None:
+        originator = "Example Author"
+        mismatch = ""
         original = self.manifest["original_program"]
         if not isinstance(original, dict):
             raise TypeError("bad fixture")
@@ -236,9 +256,9 @@ class ProvenanceMutationTests(unittest.TestCase):
             if arguments[-1] == str(commit) and "--format=%aI" in arguments:
                 return str(recorded)
             if arguments[-1] == str(commit) and "--format=%an" in arguments:
-                return originator
+                return "Other Author" if mismatch == "author" else originator
             if arguments[-1] == str(commit) and "--format=%cn" in arguments:
-                return originator
+                return "Other Committer" if mismatch == "committer" else originator
             if arguments[0] == "rev-parse":
                 relative = arguments[1].split(":", maxsplit=1)[1]
                 return str(blobs[relative])
@@ -247,10 +267,14 @@ class ProvenanceMutationTests(unittest.TestCase):
         with (
             tempfile.TemporaryDirectory(prefix="rnt-original-") as temporary,
             mock.patch.object(CHECKER, "git_output", side_effect=output),
+            mock.patch.object(CHECKER, "historical_author", return_value=originator),
         ):
             repository = pathlib.Path(temporary)
             (repository / ".git").mkdir()
-            CHECKER.validate_original_history(repository, self.manifest, originator)
+            CHECKER.validate_original_history(repository, self.manifest)
+            for mismatch in ("author", "committer"):
+                with self.assertRaisesRegex(CHECKER.ProvenanceError, mismatch):
+                    CHECKER.validate_original_history(repository, self.manifest)
 
 
 if __name__ == "__main__":
