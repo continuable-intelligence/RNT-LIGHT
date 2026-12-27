@@ -192,9 +192,11 @@ EXPECTED_EVENT_RECORD_SHA256 = {
 }
 EXPECTED_CLAIM_STATUSES = {
     "canonical-rnt-facade": "Executable validation",
+    "response-algebra-calculus": "Machine-checked",
     "permutation-occupation-algebra": "Machine-checked",
     "equivariant-star-compliance": "Machine-checked",
     "star-radial-center-compliance": "Machine-checked",
+    "response-jet-executable": "Executable validation",
     "star-response-executable": "Executable validation",
     "release-evidence-contract": "Executable validation",
     "operator-specific-novelty": "Research frontier",
@@ -203,23 +205,33 @@ EXPECTED_CLAIM_STATUSES = {
 EXPECTED_CLAIM_CONTENT = {
     "canonical-rnt-facade": (
         "The canonical import RNT exposes the verified public surface without a legacy compatibility layer.",
-        "lake build check_all",
+        "lake build check_all && lake build RNTTest",
         "This checks the canonical import and public declaration surface; it is not a mathematical novelty claim.",
+    ),
+    "response-algebra-calculus": (
+        "Lean verifies the seven-dimensional response algebra, its exact two-sided inverse formula for matrix perturbations in the response ideal, the typed second-order polynomial response, and the tensor power dimension.",
+        "lake build check_all && lake build RNTTest",
+        "The inverse formula assumes a two-sided base inverse. The Taylor identity concerns the declared polynomial evaluation in this algebra.",
     ),
     "permutation-occupation-algebra": (
         "For the B4 response carrier, Lean verifies the tensor dimension, permutation-invariant occupation coordinates, transported multiplication, and binary-sector complement pairing.",
-        "lake build check_all",
+        "lake build check_all && lake build RNTTest",
         "The theorem concerns the declared B4 carrier and its permutation invariants; it does not establish a universal compression theorem.",
     ),
     "equivariant-star-compliance": (
         "Lean verifies the named star equilibrium, permutation equivariance, uniqueness, and dense-to-occupation center-compliance equality for every finite leaf count.",
-        "lake build check_all",
+        "lake build check_all && lake build RNTTest",
         "The theorem is specific to the named exchangeable star and center-compliance observable.",
     ),
     "star-radial-center-compliance": (
         "For the named star observable, Lean verifies factorization through active and mixed counts, the exact three-level coordinate ledger, and unbounded coordinate-count ratios.",
-        "lake build check_all",
+        "lake build check_all && lake build RNTTest",
         "This is an observable-specific sufficient-coordinate theorem, not full-operator reduction, minimality, or an all-n timing law.",
+    ),
+    "response-jet-executable": (
+        "On the fixed 64-site tridiagonal system, the response calculation passes the tangent, finite-difference, Richardson, and negative-control checks.",
+        ".venv/bin/python -m unittest discover -s tests/reference -p test_response_jet.py",
+        "These numerical checks cover the specified input and tolerances. They establish no general accuracy or performance bound.",
     ),
     "star-response-executable": (
         "Four separately coded evaluators agree under the versioned binary64 contract, exact rational oracles cover small cases, and the artifact retains both positive and negative comparator results.",
@@ -243,6 +255,43 @@ EXPECTED_CLAIM_CONTENT = {
     ),
 }
 EXPECTED_MACHINE_BINDINGS = {
+    "response-algebra-calculus": {
+        (
+            "RNT.Jet2",
+            "RNT.V2.Jet2",
+            "RNT/V2/Jet/Response.lean",
+        ),
+        (
+            "RNT.evalJet2",
+            "RNT.V2.evalJet2",
+            "RNT/V2/Jet/Response.lean",
+        ),
+        (
+            "RNT.finrank_responseAlgebra",
+            "RNT.V2.finrank_responseAlgebra",
+            "RNT/V2/Algebra/Model.lean",
+        ),
+        (
+            "RNT.matrix_perturbed_inverse_formula_two_sided",
+            "RNT.V2.matrix_perturbed_inverse_formula_two_sided",
+            "RNT/V2/Algebra/FiniteInverse.lean",
+        ),
+        (
+            "RNT.polynomial_aeval_taylor_order_two",
+            "RNT.V2.polynomial_aeval_taylor_order_two",
+            "RNT/V2/Jet/Polynomial.lean",
+        ),
+        (
+            "RNT.presentationAlgEquiv",
+            "RNT.V2.presentationAlgEquiv",
+            "RNT/V2/Algebra/Presentation.lean",
+        ),
+        (
+            "RNT.responseTensorPower_finrank",
+            "RNT.V2.responseTensorPower_finrank",
+            "RNT/V2/Algebra/TensorPower.lean",
+        ),
+    },
     "permutation-occupation-algebra": {
         (
             "RNT.cellResponseTensorPower_finrank",
@@ -329,6 +378,11 @@ EXPECTED_MACHINE_BINDINGS = {
             "RNT/V2/Physics/StarRadialQuotient.lean",
         ),
         (
+            "RNT.StarResponse.radialOccupationFiberEquiv",
+            "RNT.V2.StarResponse.radialOccupationFiberEquiv",
+            "RNT/V2/Physics/StarRadialFibers.lean",
+        ),
+        (
             "RNT.dense_to_occupation_coordinate_ratio_unbounded",
             "RNT.V2.dense_to_occupation_coordinate_ratio_unbounded",
             "RNT/V2/Algebra/DimensionGrowth.lean",
@@ -345,10 +399,25 @@ EXPECTED_MACHINE_BINDINGS = {
         ),
     },
 }
-EXPECTED_DEFINITION_KERNELS = {"RNT.V2.occupationCoordinateEquiv"}
+EXPECTED_DEFINITION_KERNELS = {
+    "RNT.V2.occupationCoordinateEquiv",
+    "RNT.V2.presentationAlgEquiv",
+    "RNT.V2.evalJet2",
+    "RNT.V2.StarResponse.radialOccupationFiberEquiv",
+}
 EXPECTED_EVIDENCE_PATHS = {
     "canonical-rnt-facade": {
         "RNT.lean",
+        "RNTTest/PublicSurface.lean",
+        "RNTTest/V2/Axioms.lean",
+    },
+    "response-algebra-calculus": {
+        "RNT/V2/Algebra/FiniteInverse.lean",
+        "RNT/V2/Algebra/Model.lean",
+        "RNT/V2/Algebra/Presentation.lean",
+        "RNT/V2/Algebra/TensorPower.lean",
+        "RNT/V2/Jet/Polynomial.lean",
+        "RNT/V2/Jet/Response.lean",
         "RNTTest/PublicSurface.lean",
         "RNTTest/V2/Axioms.lean",
     },
@@ -377,6 +446,12 @@ EXPECTED_EVIDENCE_PATHS = {
         "RNT/V2/Physics/StarRadialQuotient.lean",
         "RNTTest/PublicSurface.lean",
         "RNTTest/V2/Axioms.lean",
+    },
+    "response-jet-executable": {
+        "artifacts/response-jet-observation-v1.json",
+        "benchmarks/response_jet_reference.py",
+        "benchmarks/schema/response-jet-benchmark-v1.schema.json",
+        "tests/reference/test_response_jet.py",
     },
     "star-response-executable": {
         "artifacts/star-response-benchmark-v1.json",
@@ -652,9 +727,12 @@ def source_declares_kernel_symbol(source: str, kernel: str) -> bool:
     kernel_parts = kernel.split(".")
     expected_namespace = tuple(kernel_parts[:-1])
     leaf = kernel_parts[-1]
-    declaration_kinds = (
-        "def|abbrev" if kernel in EXPECTED_DEFINITION_KERNELS else "theorem|lemma"
-    )
+    if kernel == "RNT.V2.Jet2":
+        declaration_kinds = "structure"
+    elif kernel in EXPECTED_DEFINITION_KERNELS:
+        declaration_kinds = "def|abbrev"
+    else:
+        declaration_kinds = "theorem|lemma"
     declaration = re.compile(
         rf"^(?:@\[[^\n]*\]\s*)?(?:noncomputable\s+)?"
         rf"(?:{declaration_kinds})\s+{re.escape(leaf)}(?=[\s({{:]|$)"
@@ -1270,6 +1348,8 @@ def validate(
     data = read_json(manifest_path)
     expect_keys(data, TOP_LEVEL_KEYS, "provenance manifest")
     require(data["schema"] == "rnt-light.provenance.v2", "provenance schema drift")
+    # generated_at dates the latest evidence binding, not the original research.
+    # The bound star benchmark must already exist when that binding is made.
     generated = parse_instant(
         as_string(data["generated_at"], "generated_at"), "generated_at"
     )
@@ -1277,6 +1357,13 @@ def validate(
         generated <= datetime_module.datetime.now(datetime_module.timezone.utc),
         "provenance timestamp is in the future",
     )
+    star = read_json(ROOT / "artifacts" / "star-response-benchmark-v1.json")
+    provenance = as_dict(star.get("provenance"), "star benchmark provenance")
+    recorded = parse_instant(
+        as_string(provenance.get("generated_at_utc"), "generated_at_utc"),
+        "star benchmark timestamp",
+    )
+    require(generated >= recorded, "evidence binding predates the star benchmark")
     validate_repository(data)
     validate_original_program(data)
     validate_methodology(data)
@@ -1316,7 +1403,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 1
     print(
         "Provenance audit passed: 7 anonymous workstreams, "
-        "8 falsifiable claims, external novelty gate open."
+        f"{len(EXPECTED_CLAIM_STATUSES)} falsifiable claims, external novelty gate open."
     )
     return 0
 

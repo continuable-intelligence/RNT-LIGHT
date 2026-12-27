@@ -126,4 +126,6 @@ identity-free ledger of anonymous verification workstreams, falsifiable claims,
 theorem and artifact anchors, source hashes, and open external-review gates. It
 contains no private prompts, hidden reasoning, task paths, or fabricated
 identities. [`check_provenance.py`](../scripts/check_provenance.py) validates the
-ledger and the single-attribution rule.
+ledger and the single-attribution rule. The `generated_at` timestamp records the most
+recent generation or refresh of the evidence bindings. It does not date the
+original research or the recorded benchmark runs.

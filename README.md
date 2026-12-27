@@ -1,6 +1,6 @@
 # RNT-LIGHT
 
-[![Lean 4 CI](https://github.com/alvovich/RNT-LIGHT/actions/workflows/lean.yml/badge.svg)](https://github.com/alvovich/RNT-LIGHT/actions/workflows/lean.yml)
+[![Lean 4 CI](https://github.com/continuable-intelligence/RNT-LIGHT/actions/workflows/lean.yml/badge.svg)](https://github.com/continuable-intelligence/RNT-LIGHT/actions/workflows/lean.yml)
 [![Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
 **Research program and project direction:** Andrei Sorokin.
@@ -351,7 +351,7 @@ Every public claim has one evidence class.
 |---|---|---|
 | Seven-dimensional finite response calculus, exact inverse, typed mixed channels, and tensor carrier | `presentationAlgEquiv`, `finrank_responseAlgebra`, `matrix_perturbed_inverse_formula_two_sided`, `Jet2`, `evalJet2`, `polynomial_aeval_taylor_order_two`, `responseTensorPower_finrank` | **Machine-checked** |
 | Permutation invariants of the B4 tensor power and exact occupation multiplication | `cellResponseTensorPower_finrank`, `occupationCoordinateEquiv`, `occupationOrbitBasis_mul`, `binarySector_complement_pairing` | **Machine-checked** |
-| Named star equilibrium and dense/occupation coefficient equality for every finite n | `starBaseMatrix_posDef`, `starSolve_spec`, `StarResponse.liftedStarMatrix_solution_unique`, `StarResponse.denseStarCompliance_eq_starCompliance`, `StarResponse.invariantStarCompliance_eq_starOccupationEvaluator` | **Machine-checked** |
+| Named star equilibrium, permutation equivariance, uniqueness, and dense/occupation coefficient equality for every finite n | `starBaseMatrix_posDef`, `starSolve_spec`, `StarResponse.liftedStarMatrix_solution_unique`, `StarResponse.liftedStarApply_equivariant`, `StarResponse.liftedStarLoad_fixed`, `StarResponse.liftedStarSolution_fixed`, `StarResponse.denseStarCompliance_eq_starCompliance`, `StarResponse.invariantStarCompliance_eq_starOccupationEvaluator` | **Machine-checked** |
 | Center-compliance factorization and exact 4^n to choose(n+3,3) to choose(n+2,2) ledger | `StarResponse.invariantStarCompliance_eq_radialLift`, `StarResponse.occupationConvolution_starZ_radial_finite`, `StarResponse.starResponse_carrier_dimensions`, `StarResponse.starResponse_carrier_dimensions_eleven`, `StarResponse.radialOccupationFiberEquiv` | **Machine-checked** |
 | Unbounded dense/occupation, dense/radial, and occupation/radial coordinate-count ratios | `dense_to_occupation_coordinate_ratio_unbounded`, `dense_to_radial_coordinate_ratio_unbounded`, `occupation_to_radial_coordinate_ratio_unbounded` | **Machine-checked** |
 | Fixed 64-site response calculation with tangent, finite-difference, iterative, and canary checks | response artifact, schema, reference tests | **Executable validation** |
@@ -384,9 +384,9 @@ Complete reproduction:
 
 The gate builds and tests the Lean library, compiles the README witnesses,
 checks the axiom surface, replays the exact and binary64 artifacts, exercises
-negative controls, regenerates statistics, verifies local documentation, and
-applies warning-clean static analysis to the tracked Lean, Python, C++17,
-shell, workflow, and JSON surfaces.
+negative controls, verifies the generated statistics, checks local
+documentation, and applies warning-clean static analysis to the tracked Lean,
+Python, C++17, shell, workflow, and JSON surfaces.
 
 It checks every promoted repository claim against its declared local evidence
 class. Historical, novelty, patent, freedom-to-operate, and external-review
@@ -434,6 +434,7 @@ import RNT
 #check RNT.starSolve_spec
 #check RNT.starClosedCoefficient_three_table
 #check RNT.StarResponse.liftedStarApply_equivariant
+#check RNT.StarResponse.liftedStarLoad_fixed
 #check RNT.StarResponse.liftedStarSolution_fixed
 #check RNT.StarResponse.liftedStarMatrix_solution_unique
 #check RNT.StarResponse.denseStarCompliance_eq_starCompliance

@@ -21,7 +21,94 @@
       "id": "canonical-rnt-facade",
       "status": "Executable validation",
       "theorem_anchors": [],
-      "validation_command": "lake build check_all"
+      "validation_command": "lake build check_all && lake build RNTTest"
+    },
+    {
+      "axiom_guards": [
+        "RNT.V2.Jet2",
+        "RNT.V2.evalJet2",
+        "RNT.V2.finrank_responseAlgebra",
+        "RNT.V2.matrix_perturbed_inverse_formula_two_sided",
+        "RNT.V2.polynomial_aeval_taylor_order_two",
+        "RNT.V2.presentationAlgEquiv",
+        "RNT.V2.responseTensorPower_finrank"
+      ],
+      "ceiling": "The inverse formula assumes a two-sided base inverse. The Taylor identity concerns the declared polynomial evaluation in this algebra.",
+      "claim": "Lean verifies the seven-dimensional response algebra, its exact two-sided inverse formula for matrix perturbations in the response ideal, the typed second-order polynomial response, and the tensor power dimension.",
+      "evidence": [
+        {
+          "path": "RNT/V2/Algebra/FiniteInverse.lean",
+          "sha256": "8f8b961d2101ebdc7004ba07ab4429ee2b946fd73bb9fce128e9502c0205a09f"
+        },
+        {
+          "path": "RNT/V2/Algebra/Model.lean",
+          "sha256": "d6571c1eb10d70f2a90be5a7138357b8cc402fd4151accaa553f9f5b57b6af5e"
+        },
+        {
+          "path": "RNT/V2/Algebra/Presentation.lean",
+          "sha256": "4c8598e94b4d33695594747e819a4cfa5ed7aece05ab3aa92b4aa8f8dbba9f7a"
+        },
+        {
+          "path": "RNT/V2/Algebra/TensorPower.lean",
+          "sha256": "3944648746fd8bab13ac8fd7b1670adbbefd5816c20af795a2ec256bde82a843"
+        },
+        {
+          "path": "RNT/V2/Jet/Polynomial.lean",
+          "sha256": "107eea9993936f4278dbc11f42f7b6b2348eec132dd5f6887b56932cdeaaffdc"
+        },
+        {
+          "path": "RNT/V2/Jet/Response.lean",
+          "sha256": "eb89df0fa392a5b93d18b6ca7be06082a59fc890574621677883a4acc93db381"
+        },
+        {
+          "path": "RNTTest/PublicSurface.lean",
+          "sha256": "d14291d64c0410eb905c4c01825b3a215f1059d55bcaac69732c452ff934af63"
+        },
+        {
+          "path": "RNTTest/V2/Axioms.lean",
+          "sha256": "fe8579715628a882bb97129ee039f73ec0deddaf865627d84216d6a6449e8874"
+        }
+      ],
+      "id": "response-algebra-calculus",
+      "status": "Machine-checked",
+      "theorem_anchors": [
+        {
+          "kernel": "RNT.V2.Jet2",
+          "public": "RNT.Jet2",
+          "source": "RNT/V2/Jet/Response.lean"
+        },
+        {
+          "kernel": "RNT.V2.evalJet2",
+          "public": "RNT.evalJet2",
+          "source": "RNT/V2/Jet/Response.lean"
+        },
+        {
+          "kernel": "RNT.V2.finrank_responseAlgebra",
+          "public": "RNT.finrank_responseAlgebra",
+          "source": "RNT/V2/Algebra/Model.lean"
+        },
+        {
+          "kernel": "RNT.V2.matrix_perturbed_inverse_formula_two_sided",
+          "public": "RNT.matrix_perturbed_inverse_formula_two_sided",
+          "source": "RNT/V2/Algebra/FiniteInverse.lean"
+        },
+        {
+          "kernel": "RNT.V2.polynomial_aeval_taylor_order_two",
+          "public": "RNT.polynomial_aeval_taylor_order_two",
+          "source": "RNT/V2/Jet/Polynomial.lean"
+        },
+        {
+          "kernel": "RNT.V2.presentationAlgEquiv",
+          "public": "RNT.presentationAlgEquiv",
+          "source": "RNT/V2/Algebra/Presentation.lean"
+        },
+        {
+          "kernel": "RNT.V2.responseTensorPower_finrank",
+          "public": "RNT.responseTensorPower_finrank",
+          "source": "RNT/V2/Algebra/TensorPower.lean"
+        }
+      ],
+      "validation_command": "lake build check_all && lake build RNTTest"
     },
     {
       "axiom_guards": [
@@ -78,7 +165,7 @@
           "source": "RNT/V2/Algebra/Occupation.lean"
         }
       ],
-      "validation_command": "lake build check_all"
+      "validation_command": "lake build check_all && lake build RNTTest"
     },
     {
       "axiom_guards": [
@@ -175,12 +262,13 @@
           "source": "RNT/V2/Physics/StarCompliance.lean"
         }
       ],
-      "validation_command": "lake build check_all"
+      "validation_command": "lake build check_all && lake build RNTTest"
     },
     {
       "axiom_guards": [
         "RNT.V2.StarResponse.invariantStarCompliance_eq_radialLift",
         "RNT.V2.StarResponse.occupationConvolution_starZ_radial_finite",
+        "RNT.V2.StarResponse.radialOccupationFiberEquiv",
         "RNT.V2.StarResponse.starResponse_carrier_dimensions",
         "RNT.V2.StarResponse.starResponse_carrier_dimensions_eleven",
         "RNT.V2.dense_to_occupation_coordinate_ratio_unbounded",
@@ -229,6 +317,11 @@
           "source": "RNT/V2/Physics/StarRadialQuotient.lean"
         },
         {
+          "kernel": "RNT.V2.StarResponse.radialOccupationFiberEquiv",
+          "public": "RNT.StarResponse.radialOccupationFiberEquiv",
+          "source": "RNT/V2/Physics/StarRadialFibers.lean"
+        },
+        {
           "kernel": "RNT.V2.StarResponse.starResponse_carrier_dimensions",
           "public": "RNT.StarResponse.starResponse_carrier_dimensions",
           "source": "RNT/V2/Physics/StarRadialQuotient.lean"
@@ -254,7 +347,34 @@
           "source": "RNT/V2/Algebra/DimensionGrowth.lean"
         }
       ],
-      "validation_command": "lake build check_all"
+      "validation_command": "lake build check_all && lake build RNTTest"
+    },
+    {
+      "axiom_guards": [],
+      "ceiling": "These numerical checks cover the specified input and tolerances. They establish no general accuracy or performance bound.",
+      "claim": "On the fixed 64-site tridiagonal system, the response calculation passes the tangent, finite-difference, Richardson, and negative-control checks.",
+      "evidence": [
+        {
+          "path": "artifacts/response-jet-observation-v1.json",
+          "sha256": "285c33f9c51c133bf2967a20b38ff74bbc947dc572babd976bd2f3da45b78e81"
+        },
+        {
+          "path": "benchmarks/response_jet_reference.py",
+          "sha256": "05677f3d2cc680622abd3480a1f4cf27d1e58112a2284ab334502f26ea19613e"
+        },
+        {
+          "path": "benchmarks/schema/response-jet-benchmark-v1.schema.json",
+          "sha256": "ac306ebdeb779854da3a14b0b9a9f65423d668410e852cdc3a6c8db8101d6d0e"
+        },
+        {
+          "path": "tests/reference/test_response_jet.py",
+          "sha256": "d5ba1bb497cef15b2b9a71a0a8f896467b5d9368611983251c0312984a7bad8a"
+        }
+      ],
+      "id": "response-jet-executable",
+      "status": "Executable validation",
+      "theorem_anchors": [],
+      "validation_command": ".venv/bin/python -m unittest discover -s tests/reference -p test_response_jet.py"
     },
     {
       "axiom_guards": [],
@@ -318,15 +438,15 @@
         },
         {
           "path": "README.md",
-          "sha256": "91f231d9aad584d40a79429d9fa4185d2f3a9f0db18ded28d73150e8b509e1f5"
+          "sha256": "9decd31d54c66036587188ee75b8783c10f6f88fcbc997cc9d204ce42baefdce"
         },
         {
           "path": "docs/PRIOR_ART.md",
-          "sha256": "efa6a3e5536aa118a066d13f38a715c2a35a86b84bb4dc0f6616dc41f023950a"
+          "sha256": "4a9a493f5e000f2b61b1cd6dca6c80fb5b930c99d1e19205b980c33ce989feb6"
         },
         {
           "path": "docs/PROVENANCE.md",
-          "sha256": "5365503fda04d4df68a2e0919644f662224553d229f707a16c0731933eeb108b"
+          "sha256": "21db5a79d5299cba53581935138f2f0584e4540c0fa2dad3f45994cb18cda59c"
         },
         {
           "path": "docs/RESEARCH_PROGRAM.md",
@@ -334,7 +454,7 @@
         },
         {
           "path": "docs/TECHNICAL_VALIDATION.md",
-          "sha256": "03cba49d078c092b0abf7ada9e3ac84a57c629fc1aef2b71bdde8b11f8fa16c5"
+          "sha256": "4ad877adfed393b89692ea13d1ddc2105cb0b2fd5176f6b06634b11efadf9398"
         },
         {
           "path": "lake-manifest.json",
@@ -366,7 +486,7 @@
         },
         {
           "path": "scripts/check_docs.py",
-          "sha256": "0f8bfbc0e8ec44d41ed668671c724263658fdf171cb05df2a345760ab62d0a91"
+          "sha256": "f910b11b2ab54d5dbf337d99977d1f563b6e9f60260e3c07a7b523cb1f294e48"
         },
         {
           "path": "scripts/check_lean_surface.py",
@@ -374,11 +494,11 @@
         },
         {
           "path": "scripts/check_provenance.py",
-          "sha256": "63c7a41ccde0a942723296e217ab72cf4474bcdeb7de19245088fe36fb48ee2d"
+          "sha256": "ff8b5e2e5c480b2f0b6518cfd463ca7c071fe7940a2884f4b7b04e74ccefe5ab"
         },
         {
           "path": "scripts/check_static_analysis.py",
-          "sha256": "cd06028268ca2dd9b557438e019422156a63420cea63e17a158a4f95835d8caf"
+          "sha256": "8e38ee289a2f8222438499c36527cec887f1a02003c2f7bca803f3fbff7c8cb8"
         },
         {
           "path": "scripts/generate_stats.py",
@@ -390,11 +510,11 @@
         },
         {
           "path": "tests/reference/test_docs_claims.py",
-          "sha256": "274f960951bdffc111fea2df069aa0fed23ec528e680a72370d9fd5bad0aa793"
+          "sha256": "212d821e8d6ea40c1fe375645edde5911b572ad67f0a0cbdfce994740f2d739e"
         },
         {
           "path": "tests/reference/test_provenance.py",
-          "sha256": "96d062fb446c4ceaa05a58be13b11f5072770e05816edac1491bd0f203c917b1"
+          "sha256": "cb7dac1a0329fdaef8c2dec3ba536686c2a40fd1aa57f4228c820dc8c5dee03c"
         },
         {
           "path": "tests/reference/test_release_integrity.py",
@@ -402,7 +522,7 @@
         },
         {
           "path": "tests/reference/test_static_analysis.py",
-          "sha256": "0de9f64943b23e39e4b7198e43d3a9afd328f123a2e8314ae2c65ef7c9668be5"
+          "sha256": "0bb7e3ac8bf97be83f5833ce5e33486df6991ac74056ad67f4b984e37228fc78"
         }
       ],
       "id": "release-evidence-contract",
@@ -417,7 +537,7 @@
       "evidence": [
         {
           "path": "docs/PRIOR_ART.md",
-          "sha256": "efa6a3e5536aa118a066d13f38a715c2a35a86b84bb4dc0f6616dc41f023950a"
+          "sha256": "4a9a493f5e000f2b61b1cd6dca6c80fb5b930c99d1e19205b980c33ce989feb6"
         }
       ],
       "id": "operator-specific-novelty",
@@ -432,7 +552,7 @@
       "evidence": [
         {
           "path": "README.md",
-          "sha256": "91f231d9aad584d40a79429d9fa4185d2f3a9f0db18ded28d73150e8b509e1f5"
+          "sha256": "9decd31d54c66036587188ee75b8783c10f6f88fcbc997cc9d204ce42baefdce"
         },
         {
           "path": "artifacts/star-response-benchmark-v1.json",
@@ -440,7 +560,7 @@
         },
         {
           "path": "docs/TECHNICAL_VALIDATION.md",
-          "sha256": "03cba49d078c092b0abf7ada9e3ac84a57c629fc1aef2b71bdde8b11f8fa16c5"
+          "sha256": "4ad877adfed393b89692ea13d1ddc2105cb0b2fd5176f6b06634b11efadf9398"
         }
       ],
       "id": "runtime-10000x",
@@ -462,11 +582,11 @@
       "result": "scoped_no_full_conjunction_identified",
       "searched_through": "2026-09-02",
       "source": "docs/PRIOR_ART.md",
-      "source_sha256": "efa6a3e5536aa118a066d13f38a715c2a35a86b84bb4dc0f6616dc41f023950a"
+      "source_sha256": "4a9a493f5e000f2b61b1cd6dca6c80fb5b930c99d1e19205b980c33ce989feb6"
     },
     "status": "open"
   },
-  "generated_at": "2026-09-02T19:24:00Z",
+  "generated_at": "2026-12-27T22:39:52Z",
   "methodology": {
     "decision_authority": "human research lead",
     "process": "human-directed, AI-assisted mathematical research",

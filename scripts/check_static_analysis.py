@@ -114,6 +114,10 @@ def run_process(argv: Sequence[str]) -> subprocess.CompletedProcess[str]:
     environment = os.environ.copy()
     environment["PYTHONDONTWRITEBYTECODE"] = "1"
     environment["PYTHONWARNINGS"] = "error"
+    if tuple(argv) == (str(VENV_BIN / "pyright"), "--version"):
+        # The Python launcher otherwise appends a registry update notice to
+        # the version string. Keep the analyzer and its diagnostics unchanged.
+        environment["PYRIGHT_PYTHON_IGNORE_WARNINGS"] = "1"
     return subprocess.run(
         argv,
         cwd=ROOT,

@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import hashlib
 import importlib.util
+import json
 import pathlib
 import tempfile
 import unittest
@@ -21,6 +22,37 @@ CHECKER_SPEC.loader.exec_module(DOCS_CHECKER)
 
 
 class DocumentationClaimMutationTests(unittest.TestCase):
+    def test_claim_bindings_reject_missing_extra_and_misplaced_evidence(self) -> None:
+        readme = DOCS_CHECKER.README.read_text(encoding="utf-8")
+        manifest = DOCS_CHECKER.PROVENANCE_MANIFEST.read_text(encoding="utf-8")
+        DOCS_CHECKER.validate_claim_ledger(readme)
+        for change in ("missing", "extra", "swapped", "missing numerical claim"):
+            with (
+                self.subTest(change=change),
+                tempfile.TemporaryDirectory() as directory,
+            ):
+                data = json.loads(manifest)
+                claims = {row["id"]: row for row in data["claims"]}
+                radial = claims["star-radial-center-compliance"]["theorem_anchors"]
+                algebra = claims["response-algebra-calculus"]["theorem_anchors"]
+                expected = "manifest declarations differ"
+                if change == "missing":
+                    radial.pop()
+                elif change == "extra":
+                    algebra.append(radial[0])
+                elif change == "swapped":
+                    algebra[0], radial[0] = radial[0], algebra[0]
+                else:
+                    data["claims"].remove(claims["response-jet-executable"])
+                    expected = "missing or misclassified manifest claim"
+                path = pathlib.Path(directory) / "manifest.json"
+                path.write_text(json.dumps(data), encoding="utf-8")
+                with mock.patch.object(DOCS_CHECKER, "PROVENANCE_MANIFEST", path):
+                    with self.assertRaisesRegex(
+                        DOCS_CHECKER.DocumentationError, expected
+                    ):
+                        DOCS_CHECKER.validate_claim_ledger(readme)
+
     def test_readme_mixed_response_sign_drift_is_rejected(self) -> None:
         source = DOCS_CHECKER.README.read_text(encoding="utf-8")
         original = "| Edge and ground on the same branch | `-4/125` |"
