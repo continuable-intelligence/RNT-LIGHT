@@ -30,6 +30,7 @@ import RNT
 #check RNT.starSolve_spec
 #check RNT.starClosedCoefficient_three_table
 #check RNT.StarResponse.liftedStarApply_equivariant
+#check RNT.StarResponse.liftedStarLoad_fixed
 #check RNT.StarResponse.liftedStarSolution_fixed
 #check RNT.StarResponse.liftedStarMatrix_solution_unique
 #check RNT.StarResponse.denseStarCompliance_eq_starCompliance

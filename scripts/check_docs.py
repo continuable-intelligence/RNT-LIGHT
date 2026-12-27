@@ -38,6 +38,7 @@ WORKFLOW = ROOT / ".github" / "workflows" / "lean.yml"
 OBSERVATION = ROOT / "artifacts" / "response-jet-observation-v1.json"
 STAR_OBSERVATION = ROOT / "artifacts" / "star-response-benchmark-v1.json"
 AXIOM_GUARDS = ROOT / "RNTTest" / "V2" / "Axioms.lean"
+PROVENANCE_MANIFEST = ROOT / "artifacts" / "provenance-manifest-v2.json"
 
 EXPECTED_PRIOR_ART_SOURCES = (
     (
@@ -164,8 +165,8 @@ EXPECTED_CLAIM_LEDGER = (
         "**Machine-checked**",
     ),
     (
-        "Named star equilibrium and dense/occupation coefficient equality for every finite n",
-        "`starBaseMatrix_posDef`, `starSolve_spec`, `StarResponse.liftedStarMatrix_solution_unique`, `StarResponse.denseStarCompliance_eq_starCompliance`, `StarResponse.invariantStarCompliance_eq_starOccupationEvaluator`",
+        "Named star equilibrium, permutation equivariance, uniqueness, and dense/occupation coefficient equality for every finite n",
+        "`starBaseMatrix_posDef`, `starSolve_spec`, `StarResponse.liftedStarMatrix_solution_unique`, `StarResponse.liftedStarApply_equivariant`, `StarResponse.liftedStarLoad_fixed`, `StarResponse.liftedStarSolution_fixed`, `StarResponse.denseStarCompliance_eq_starCompliance`, `StarResponse.invariantStarCompliance_eq_starOccupationEvaluator`",
         "**Machine-checked**",
     ),
     (
@@ -352,6 +353,123 @@ def machine_checked_ledger_declarations(readme: str) -> set[str]:
             )
             declarations.add(f"RNT.V2.{name}")
     return declarations
+
+
+EXPECTED_CLAIM_LEDGER_MANIFEST_CLAIMS = {
+    "Permutation invariants of the B4 tensor power and exact occupation multiplication": "permutation-occupation-algebra",
+    "Named star equilibrium, permutation equivariance, uniqueness, and dense/occupation coefficient equality for every finite n": "equivariant-star-compliance",
+    "Center-compliance factorization and exact 4^n to choose(n+3,3) to choose(n+2,2) ledger": "star-radial-center-compliance",
+    "Unbounded dense/occupation, dense/radial, and occupation/radial coordinate-count ratios": "star-radial-center-compliance",
+}
+EXPECTED_UNMANIFESTED_MACHINE_CHECKED_ROWS = {
+    "Seven-dimensional finite response calculus, exact inverse, typed mixed channels, and tensor carrier",
+}
+
+
+def validate_claim_ledger_manifest_bindings(readme: str) -> None:
+    try:
+        manifest = json.loads(PROVENANCE_MANIFEST.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as error:
+        raise DocumentationError(f"provenance manifest is malformed: {error}") from error
+    require(isinstance(manifest, dict), "provenance manifest is not an object")
+    raw_claims = manifest.get("claims")
+    require(isinstance(raw_claims, list), "provenance manifest claims are missing")
+    claims: dict[str, dict[str, object]] = {}
+    for claim in raw_claims:
+        require(isinstance(claim, dict), "provenance manifest claim is malformed")
+        claim_id = claim.get("id")
+        require(isinstance(claim_id, str), "provenance manifest claim id is malformed")
+        claims[claim_id] = claim
+    anchor_claims: set[str] = set()
+    for claim_id, claim in claims.items():
+        anchors = claim.get("theorem_anchors")
+        require(
+            isinstance(anchors, list),
+            f"manifest claim theorem anchors are malformed: {claim_id}",
+        )
+        if anchors:
+            anchor_claims.add(claim_id)
+    match = re.search(
+        r"<!-- CLAIM_LEDGER_START -->\n(.*?)<!-- CLAIM_LEDGER_END -->",
+        readme,
+        flags=re.DOTALL,
+    )
+    require(match is not None, "README claim ledger markers are missing")
+    assert match is not None
+    rows = [line for line in match.group(1).splitlines() if line.startswith("|")]
+    ledger: dict[str, tuple[str, str]] = {}
+    for line in rows[2:]:
+        cells = [cell.strip() for cell in line.strip("|").split("|")]
+        require(len(cells) == 3, f"malformed claim row: {line}")
+        ledger[cells[0]] = (cells[1], cells[2].replace("**", ""))
+    mapped_titles = set(EXPECTED_CLAIM_LEDGER_MANIFEST_CLAIMS)
+    require(
+        mapped_titles <= set(ledger),
+        "manifest-bound claim ledger row is missing: "
+        + ", ".join(sorted(mapped_titles - set(ledger))),
+    )
+    declarations_by_claim: dict[str, set[str]] = {}
+    for title, claim_id in EXPECTED_CLAIM_LEDGER_MANIFEST_CLAIMS.items():
+        evidence_cell, status = ledger[title]
+        require(
+            claim_id in claims,
+            f"README claim-ledger row lacks manifest claim: {title}",
+        )
+        require(
+            status == "Machine-checked",
+            f"manifest-bound claim ledger row is not Machine-checked: {title}",
+        )
+        require(
+            claims[claim_id].get("status") == status,
+            f"claim status mismatch: {claim_id}",
+        )
+        names = re.findall(r"`([^`]+)`", evidence_cell)
+        require(
+            bool(names),
+            f"manifest-bound claim ledger row has no theorem names: {title}",
+        )
+        declarations_by_claim.setdefault(claim_id, set()).update(names)
+    require(
+        anchor_claims <= set(declarations_by_claim),
+        "manifest claims with theorem anchors lack README ledger rows: "
+        + ", ".join(sorted(anchor_claims - set(declarations_by_claim))),
+    )
+    for claim_id in sorted(anchor_claims):
+        anchors = claims[claim_id]["theorem_anchors"]
+        assert isinstance(anchors, list)
+        for anchor in anchors:
+            require(
+                isinstance(anchor, dict),
+                f"manifest theorem anchor is malformed: {claim_id}",
+            )
+            public = anchor.get("public")
+            require(
+                isinstance(public, str) and public.startswith("RNT."),
+                f"manifest theorem anchor is not public: {claim_id}",
+            )
+            short = public[len("RNT.") :]
+            require(
+                short in declarations_by_claim[claim_id],
+                f"manifest theorem anchor is absent from its README ledger row: {public}",
+            )
+    machine_checked_rows = {
+        title
+        for title, (_evidence, status) in ledger.items()
+        if status == "Machine-checked"
+    }
+    unmapped = machine_checked_rows - mapped_titles
+    require(
+        not (unmapped - EXPECTED_UNMANIFESTED_MACHINE_CHECKED_ROWS),
+        "README machine-checked ledger rows without a manifest claim: "
+        + ", ".join(sorted(unmapped - EXPECTED_UNMANIFESTED_MACHINE_CHECKED_ROWS)),
+    )
+    require(
+        not (EXPECTED_UNMANIFESTED_MACHINE_CHECKED_ROWS - unmapped),
+        "stale unmanifested ledger row exception: "
+        + ", ".join(
+            sorted(EXPECTED_UNMANIFESTED_MACHINE_CHECKED_ROWS - unmapped)
+        ),
+    )
 
 
 def axiom_guard_dependencies() -> dict[str, frozenset[str]]:
@@ -2501,6 +2619,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         readme = README.read_text(encoding="utf-8")
         ordered_sections(readme)
         validate_claim_ledger(readme)
+        validate_claim_ledger_manifest_bindings(readme)
         validate_public_language()
         validate_required_content(readme)
         validate_prior_art()

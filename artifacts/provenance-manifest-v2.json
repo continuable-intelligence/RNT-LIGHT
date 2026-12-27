@@ -318,7 +318,7 @@
         },
         {
           "path": "README.md",
-          "sha256": "83a0804603afe10aeda2ee9a1e8f72e743699891ec7e9de8615581b6269a2542"
+          "sha256": "3330b1f7a21b054a9118897e11147dc7a7b00ffb3906078bc155250ce32eaa6c"
         },
         {
           "path": "docs/PRIOR_ART.md",
@@ -366,7 +366,7 @@
         },
         {
           "path": "scripts/check_docs.py",
-          "sha256": "c167ce0771a1487a090845f3b6e33f9d1a00d2cfb23f0afcdc1da368543505a2"
+          "sha256": "b4de6079bab55f937a589c62a54d63d5bd56d6241625613d452bc85edba31ab8"
         },
         {
           "path": "scripts/check_lean_surface.py",
@@ -432,7 +432,7 @@
       "evidence": [
         {
           "path": "README.md",
-          "sha256": "83a0804603afe10aeda2ee9a1e8f72e743699891ec7e9de8615581b6269a2542"
+          "sha256": "3330b1f7a21b054a9118897e11147dc7a7b00ffb3906078bc155250ce32eaa6c"
         },
         {
           "path": "artifacts/star-response-benchmark-v1.json",
