@@ -1487,9 +1487,8 @@ def validate_observation_artifact(technical: str, readme: str) -> None:
     )
     required_canary_gates = {
         "s_squared_exact_and_s_cubed_zero",
-        "quadratic_inverse_canary_exact_le_1e-15",
+        "quadratic_inverse_canary_exact_zero",
         "linear_inverse_negative_control_gt_0_1",
-        "linear_inverse_is_1e6_worse_than_quadratic",
         "theta_zero_divisor_canary",
         "power_sum_samples_zero_for_degrees_3_through_5",
         "omitted_mixed_orders_are_rejected_gt_1e-3",

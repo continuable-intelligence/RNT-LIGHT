@@ -686,6 +686,14 @@ def negative_controls(reference: Sequence[Sequence[float]]) -> NegativeControlsR
     }
 
 
+def inverse_canary_gates(quadratic: float, linear: float) -> dict[str, bool]:
+    """This fixed canary has an exact zero residual, so a ratio cannot test it."""
+    return {
+        "quadratic_inverse_canary_exact_zero": quadratic == 0.0,
+        "linear_inverse_negative_control_gt_0_1": linear > 0.1,
+    }
+
+
 def all_finite(value: object) -> bool:
     if isinstance(value, float):
         return math.isfinite(value)
@@ -819,17 +827,7 @@ def main() -> int:
             controls["full_canary"]["s_squared"] == expected_s_squared
             and norm_inf(controls["full_canary"]["s_cubed"]) == 0.0
         ),
-        "quadratic_inverse_canary_exact_le_1e-15": controls["full_canary"][
-            "quadratic_inverse_residual_inf"
-        ]
-        <= 1e-15,
-        "linear_inverse_negative_control_gt_0_1": controls["full_canary"][
-            "linear_inverse_residual_inf"
-        ]
-        > 0.1,
-        "linear_inverse_is_1e6_worse_than_quadratic": (
-            inverse_wrong_residual >= 1e6 * inverse_correct_residual
-        ),
+        **inverse_canary_gates(inverse_correct_residual, inverse_wrong_residual),
         "theta_zero_divisor_canary": controls["theta_zero_divisor_detected"],
         "power_sum_samples_zero_for_degrees_3_through_5": all(
             norm_inf(controls["power_sums_eps1_eps2"][str(k)]) == 0.0

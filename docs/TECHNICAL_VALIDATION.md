@@ -210,7 +210,9 @@ bound of `0.6273355463353467`, and a base Richardson contraction factor of
   $s^2=[0,0,0,0,2,2,2]$ and $s^3=0$.
 - The incorrect linear inverse has residual 2 and exceeds its absolute rejection
   threshold; the quadratic inverse has exact zero residual, so no finite
-  residual ratio is reported.
+  residual ratio is reported. Acceptance requires the quadratic residual to
+  equal zero and the linear residual to exceed 0.1. Two zero residuals fail
+  this test.
 - Omitting one required ordering in a mixed coefficient equation produces normalized
   residuals `0.33333333333478943`, `0.33333333333806403`, and
   `0.333333333336608`. Each is greater than 1e-3, and the smallest

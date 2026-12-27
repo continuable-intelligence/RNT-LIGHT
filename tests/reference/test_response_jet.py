@@ -7,6 +7,7 @@ import hashlib
 import json
 import pathlib
 import re
+import runpy
 import struct
 import subprocess
 import sys
@@ -503,9 +504,12 @@ class ResponseJetReferenceTest(unittest.TestCase):
                 "$.negative_controls.full_canary",
             )
         )
-        self.assertGreater(wrong_inverse, 1e-3)
-        self.assertLessEqual(correct_inverse, 1e-15)
-        self.assertGreaterEqual(wrong_inverse, 1e6 * correct_inverse)
+        self.assertEqual(wrong_inverse, 2.0)
+        self.assertEqual(correct_inverse, 0.0)
+        gates = object_field(payload, "acceptance_gates")
+        self.assertIs(gates["quadratic_inverse_canary_exact_zero"], True)
+        self.assertIs(gates["linear_inverse_negative_control_gt_0_1"], True)
+        self.assertNotIn("linear_inverse_is_1e6_worse_than_quadratic", gates)
         self.assertTrue(controls["theta_zero_divisor_detected"])
         negative_ratios = object_field(payload, "negative_control_ratios")
         self.assertIs(
@@ -560,6 +564,13 @@ class ResponseJetReferenceTest(unittest.TestCase):
             as_float(string_field(nilflow, "unit_step_increment_norm_t0_t1")),
             as_float(string_field(nilflow, "unit_step_increment_norm_t1_t2")),
         )
+
+    def test_inverse_canary_rejects_indistinguishable_controls(self) -> None:
+        check = runpy.run_path(str(RUNNER))["inverse_canary_gates"]
+        self.assertTrue(all(check(0.0, 2.0).values()))
+        for quadratic, linear in [(0.0, 0.0), (0.0, 0.1), (1e-16, 2.0)]:
+            with self.subTest(quadratic=quadratic, linear=linear):
+                self.assertFalse(all(check(quadratic, linear).values()))
 
     def test_acceptance_verdict_matches_independent_checks(self) -> None:
         payload = self.payload()
