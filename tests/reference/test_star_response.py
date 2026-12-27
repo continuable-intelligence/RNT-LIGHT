@@ -11,6 +11,8 @@ import re
 import statistics
 import subprocess
 import sys
+import tempfile
+from fractions import Fraction
 import unittest
 
 from benchmarks.star.star_fraction_oracle import (
@@ -23,6 +25,11 @@ from benchmarks.star.star_fraction_oracle import (
     word_occupation,
 )
 from benchmarks.star.run_star_benchmark import (
+    ALGORITHMS,
+    COMPILE_FLAGS,
+    AGREEMENT_ABSOLUTE_LIMIT,
+    AGREEMENT_RELATIVE_LIMIT,
+    compiler_path,
     TimingRecord,
     TimingSample,
     bootstrap_lower_median_ratio,
@@ -614,6 +621,112 @@ class StarResponseExecutableTest(unittest.TestCase):
                 self.assertEqual(value, radial_closed(n, n - a0, a3))
         for coordinate, value in LEAN_N3_TABLE.items():
             self.assertEqual(radial_closed(3, *coordinate), value)
+
+    def cycle_trace(self, *, inverse: bool) -> list[int]:
+        """Trace the dense diagnostic lookup in temporary builds of the pinned code."""
+        source = CPP.read_text(encoding="utf-8")
+        access = "dense[static_cast<std::size_t>(cycled)]"
+        self.assertEqual(source.count(access), 1)
+        # Log the actual lookup, including its source word. Fail on source drift.
+        source = source.replace(
+            access,
+            r"""([&]() {
+                std::cerr << code << ' ' << cycled << '\n';
+                return dense.at(static_cast<std::size_t>(cycled));
+            }())""",
+        )
+        if inverse:
+            # On three leaves the square of the forward cycle is its inverse.
+            call = "permute_word(code, cycle)"
+            self.assertEqual(source.count(call), 1)
+            source = source.replace(
+                call, "permute_word(permute_word(code, cycle), cycle)"
+            )
+        with tempfile.TemporaryDirectory() as tmp:
+            binary = pathlib.Path(tmp) / "cycle"
+            subprocess.run(
+                [
+                    compiler_path(None),
+                    *COMPILE_FLAGS,
+                    "-x",
+                    "c++",
+                    "-",
+                    "-o",
+                    str(binary),
+                ],
+                input=source,
+                text=True,
+                check=True,
+                timeout=180,
+            )
+            rows = subprocess.run(
+                [str(binary), "evaluate", "3", "dense"],
+                capture_output=True,
+                text=True,
+                check=True,
+                timeout=60,
+            ).stderr.splitlines()
+        pairs = [tuple(map(int, row.split())) for row in rows]
+        self.assertEqual([i for i, _ in pairs], list(range(64)))
+        images = [j for _, j in pairs]
+        self.assertEqual(sorted(images), list(range(64)))
+        return images
+
+    def test_cycle_orientation_on_weighted_coefficients(self) -> None:
+        """Distinguish the two directions even though unit-weight output is invariant."""
+        x = (Fraction(2), Fraction(3), Fraction(5))
+        y = (Fraction(7), Fraction(11), Fraction(13))
+        original, residual = exact_physical_coefficients(3, x, y)
+        # Push leaf 0 to 1, 1 to 2 and 2 to 0 independently of the C++ word map.
+        moved, moved_residual = exact_physical_coefficients(
+            3, (x[2], x[0], x[1]), (y[2], y[0], y[1])
+        )
+        self.assertEqual((residual, moved_residual), (0, 0))
+        forward = self.cycle_trace(inverse=False)
+        backward = self.cycle_trace(inverse=True)
+        self.assertEqual([forward[j] for j in backward], list(range(64)))
+        self.assertEqual(tuple(moved[j] for j in forward), original)
+        self.assertEqual(original[1], Fraction(-2, 25))
+        self.assertEqual(moved[backward[1]], Fraction(-3, 25))
+        # The four constant words are the only words fixed by the 3-cycle.
+        fixed = {0, 21, 42, 63}
+        self.assertEqual(
+            {w for w, j in enumerate(backward) if original[w] == moved[j]}, fixed
+        )
+
+        # Each square-free monomial acquires the product of its selected weights.
+        # The four kernels still run on the exchangeable, unit-weight problem.
+        weights = (x[0], y[0], x[1], y[1], x[2], y[2])
+        factors = [
+            math.prod(a for bit, a in enumerate(weights) if w & (1 << bit))
+            for w in range(64)
+        ]
+        run = self.payload["correctness_runs"][3]
+        self.assertEqual(run["n"], 3)
+        order = [tuple(row) for row in run["occupation_order"]]
+
+        def matches(values: list[float], images: list[int]) -> set[int]:
+            return {
+                w
+                for w, j in enumerate(images)
+                if math.isclose(
+                    values[w],
+                    float(moved[j]),
+                    rel_tol=AGREEMENT_RELATIVE_LIMIT,
+                    abs_tol=AGREEMENT_ABSOLUTE_LIMIT,
+                )
+            }
+
+        for name in ALGORITHMS:
+            with self.subTest(algorithm=name):
+                bits = run["algorithms"][name]["output_binary64_bits"]
+                table = dict(zip(order, map(bits_float, bits), strict=True))
+                values = [
+                    table[word_occupation(w, 3)] * float(factors[w]) for w in range(64)
+                ]
+
+                self.assertEqual(matches(values, forward), set(range(64)))
+                self.assertEqual(matches(values, backward), fixed)
 
     def test_negative_controls_have_exact_nonzero_falsifiers(self) -> None:
         controls = negative_controls()
