@@ -40,7 +40,7 @@
     ".gitignore": "24ddeb9637f00d2714b860d52429ebba70b2ed23ffd4a1218dc7ddf56511a22f",
     "LICENSE": "795fa10848b7fe8f92d8b39c430dccede0ce1d3c2880f112c13097d8102fbc89",
     "README.md": "9decd31d54c66036587188ee75b8783c10f6f88fcbc997cc9d204ce42baefdce",
-    "artifacts/provenance-manifest-v2.json": "6543e220e1c661274fc3503552cd10c3a84691aae731a584cb0578eda809f679",
+    "artifacts/provenance-manifest-v2.json": "4ed7c9c64c784704dfd0ff193154b8de472ea2a3b8bdaeeca6916c51bde1a82f",
     "artifacts/response-jet-observation-v1.json": "285c33f9c51c133bf2967a20b38ff74bbc947dc572babd976bd2f3da45b78e81",
     "artifacts/star-response-benchmark-v1.json": "0dca9f06933e0e54948e00d3bc6ebc94f69366eba3cb8dcc190200c562e8f5e4",
     "benchmarks/response_jet_reference.py": "05677f3d2cc680622abd3480a1f4cf27d1e58112a2284ab334502f26ea19613e",
@@ -62,7 +62,7 @@
     "scripts/check_docs.py": "f910b11b2ab54d5dbf337d99977d1f563b6e9f60260e3c07a7b523cb1f294e48",
     "scripts/check_lean_surface.py": "d9cc9bf73f2b97444f4691d23a78d8764c92cecd46e936a0cd077b92ba2d8ec1",
     "scripts/check_provenance.py": "ff8b5e2e5c480b2f0b6518cfd463ca7c071fe7940a2884f4b7b04e74ccefe5ab",
-    "scripts/check_static_analysis.py": "cd06028268ca2dd9b557438e019422156a63420cea63e17a158a4f95835d8caf",
+    "scripts/check_static_analysis.py": "8e38ee289a2f8222438499c36527cec887f1a02003c2f7bca803f3fbff7c8cb8",
     "scripts/generate_stats.py": "710094031442eff20c3a16fb87b1ba3feb22fb2f4b7bdd37f6904008f7c4bd0b",
     "scripts/reproduce.py": "21bb0354e4a32cc4a5bff442435e43bf3913206c3b2fdbdb49b6311ef4304ae5",
     "tests/reference/test_docs_claims.py": "212d821e8d6ea40c1fe375645edde5911b572ad67f0a0cbdfce994740f2d739e",
@@ -71,7 +71,7 @@
     "tests/reference/test_response_jet.py": "d5ba1bb497cef15b2b9a71a0a8f896467b5d9368611983251c0312984a7bad8a",
     "tests/reference/test_star_artifact.py": "36456017d0b0f0d502dbcb4e26b36ff1443f65bff75fc1c0b79dc5878aa3d377",
     "tests/reference/test_star_response.py": "61eee75f330618bed42ac4eeb62f06a82b7d76fc063c8e87d4f5fa6d34d9e6b0",
-    "tests/reference/test_static_analysis.py": "0de9f64943b23e39e4b7198e43d3a9afd328f123a2e8314ae2c65ef7c9668be5"
+    "tests/reference/test_static_analysis.py": "0bb7e3ac8bf97be83f5833ce5e33486df6991ac74056ad67f4b984e37228fc78"
   },
   "schema": "rnt-light.release-stats.v1"
 }

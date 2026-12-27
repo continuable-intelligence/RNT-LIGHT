@@ -7,6 +7,7 @@ import importlib.util
 import pathlib
 import tempfile
 import unittest
+from unittest import mock
 
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -23,6 +24,24 @@ class StaticAnalysisMutationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="rnt-missing-analyzer-") as temporary:
             with self.assertRaises(STATIC.StaticAnalysisError):
                 STATIC.tool_path(pathlib.Path(temporary), "ruff")
+
+    def test_pyright_update_notice_is_disabled_only_for_the_version_probe(self) -> None:
+        flag = "PYRIGHT_PYTHON_IGNORE_WARNINGS"
+        path = STATIC.VENV_BIN / "pyright"
+        with (
+            mock.patch.dict("os.environ", {flag: "0"}),
+            mock.patch("subprocess.run") as run,
+        ):
+            run.return_value.returncode = 0
+            run.return_value.stdout = STATIC.EXPECTED_PYRIGHT_VERSION
+            run.return_value.stderr = ""
+            STATIC.require_exact_version(path, STATIC.EXPECTED_PYRIGHT_VERSION)
+            self.assertEqual(run.call_args.kwargs["env"][flag], "1")
+            STATIC.run_process((str(path), "--outputjson"))
+            self.assertEqual(run.call_args.kwargs["env"][flag], "0")
+            run.return_value.stdout = "pyright 0.0.0"
+            with self.assertRaises(STATIC.StaticAnalysisError):
+                STATIC.require_exact_version(path, STATIC.EXPECTED_PYRIGHT_VERSION)
 
     def test_pyright_warning_is_a_failure(self) -> None:
         report = {
