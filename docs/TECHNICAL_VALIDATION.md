@@ -382,6 +382,24 @@ apply permutations. The artifact also checks that a two-factor global cube
 is nonzero, distinguishes a common orbit coefficient from an orbit total, and
 handles the zero-leaf base case.
 
+A separate [regression test](../tests/reference/test_star_response.py)
+checks the direction of the three-leaf cycle. Unit weights make both directions
+indistinguishable. The test solves the full physical equations with edge weights
+(2, 3, 5) and ground weights (7, 11, 13), then solves them again after moving
+each pair to the next leaf. Both exact residuals vanish.
+
+The test traces the dense diagnostic's word lookup in a temporary build and
+repeats it with the inverse cycle. The forward map matches all 64 coefficients.
+The inverse matches only the four constant words. For example, the coefficient
+of the first edge moves to the second edge with value −2/25. Reading the third
+edge instead gives −3/25.
+
+For each of the four unit-weight evaluators, a square-free coefficient is
+multiplied by the product of its selected weights before comparison with the
+independent physical solution. This checks the coefficient labels without
+requiring the compressed algorithms to accept asymmetric inputs. The test
+runs outside the recorded timing experiment.
+
 The full artifact has SHA-256
 `0dca9f06933e0e54948e00d3bc6ebc94f69366eba3cb8dcc190200c562e8f5e4`.
 It records source commit `2e42383466e7dab1bc3e7435f5fb5dd62fabd6e7`, tree

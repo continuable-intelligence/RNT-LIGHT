@@ -411,7 +411,7 @@
         },
         {
           "path": "tests/reference/test_star_response.py",
-          "sha256": "61eee75f330618bed42ac4eeb62f06a82b7d76fc063c8e87d4f5fa6d34d9e6b0"
+          "sha256": "296c7e79372f1ceec1cd54f7db3a167f1f63e54c86cc37f24fc64b5825a17e57"
         }
       ],
       "id": "star-response-executable",
@@ -478,7 +478,7 @@
         },
         {
           "path": "docs/TECHNICAL_VALIDATION.md",
-          "sha256": "06fbd502d3e7673b385fdfdbcbe176155fe0cddc0ad4fd45721f145e949b81bc"
+          "sha256": "07a43971fd27badeff04ec351e3dc1cc2dbf703f6e995cd92650476d7a1f18e4"
         },
         {
           "path": "lake-manifest.json",
@@ -584,7 +584,7 @@
         },
         {
           "path": "docs/TECHNICAL_VALIDATION.md",
-          "sha256": "06fbd502d3e7673b385fdfdbcbe176155fe0cddc0ad4fd45721f145e949b81bc"
+          "sha256": "07a43971fd27badeff04ec351e3dc1cc2dbf703f6e995cd92650476d7a1f18e4"
         }
       ],
       "id": "runtime-10000x",
@@ -610,7 +610,7 @@
     },
     "status": "open"
   },
-  "generated_at": "2026-12-27T23:25:05Z",
+  "generated_at": "2026-12-27T23:36:00Z",
   "methodology": {
     "decision_authority": "human research lead",
     "process": "human-directed, AI-assisted mathematical research",
